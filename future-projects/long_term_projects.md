@@ -18,7 +18,7 @@ Work planned beyond the near term. The near-term plan is in [what comes next](wh
 
 ## The agent tracker
 
-- **The Collapse-Causal Agent Tracker (C-CAT).** A collapse-causal tracker (C-CT), like Tell, measures the divergence that causes collapse; the C-CAT would work one layer down, at the agents whose decisions produced it. It draws mainly on the Catalog's mechanisms while running on the Spine's engine, and waits for more C-CTs and for real mechanism-layer material (board minutes, depositions, whistleblower testimony). [Seed note](<Collapse-Causal Agent Tracker (C-CAT) Seed Note.pdf>).
+- **The Collapse-Causal Agent Tracker (C-CAT).** A collapse-causal tracker (C-CT), like Tell, measures the divergence that causes collapse; the C-CAT would work one layer down, at the agents whose actions produced it. It is aimed mostly at non-human systems, where it is easiest to build and immediately useful; human systems are harder, since their mechanism-layer material (board minutes, depositions, whistleblower testimony) has to be gathered through investigative and field research. It draws mainly on the Catalog's mechanisms while running on the Spine's engine. [Seed note](<Collapse-Causal Agent Tracker (C-CAT) Seed Note.pdf>).
 
 ## The framework
 
