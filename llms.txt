@@ -21,12 +21,12 @@
 
 ## What Tell has shown
 - Tracker v3 passed its pre-registered test on 987 held-out institutions (closures 2019 to 2025): 32 of 56 closures caught, J 0.49.
-- It beat every baseline: flagging every for-profit (J 0.31), critical slowing down (J -0.02), and, at its committed flag cut points, a size-and-sector model (J 0.49 against 0.38; public and nonprofit 0.29 against 0.09; both difference intervals above zero).
+- It beat both pre-registered comparators: flagging every for-profit (J 0.31) and critical slowing down (J -0.02). Its second pre-registered verdict, whether its own features add value beyond a size-and-sector model in overall ranking, came out "not shown" (data/v3/test results.json); at its committed flag cut points it beat that model (J 0.49 against 0.38; public and nonprofit 0.29 against 0.09; exploratory). Read both with the finding that explains them: higher education is a failing sector held up by system-wide anchoring (without their anchors 99% of public and 83% of private nonprofit colleges would already be past the point of no return; data/unanchored/), so RICD's point-of-no-return mathematics predicts that no reading of distress alone can outrank size and sector, a proxy for anchoring, at predicting closure.
 - It catches edge cases the size-and-sector proxy misses (9 closures against 1) and its anchor sensor cleared 14 flags on supported colleges, none of which closed.
 - Measured directly, anchoring shows the protection the theory predicts: none of the 66 public and nonprofit closures whose anchoring could be measured was anchored when its trouble began, though about half of colleges past break-even are anchored by definition (data/anchor and voice/).
 - It measures the anchors and the strain they carry across the sector (chronically short private nonprofits closed about five times as often as those never short; data/anchor efficiency/), and finds that most closures are slow drifts, not sudden shocks.
 - The live dashboard (https://carmen-speer.github.io/RICD-Tell/) runs tracker v3 on all 2,780 colleges in the current frame.
-- In law schools, which report outcomes directly, schools in the bottom tenth on bar passage or employment collapsed ten times as often.
+- Law schools and registered-nursing programs, which report their outcomes directly, test RICD itself rather than the tracker: a narrow slide sets FDFM's operational channel (bar passage or employment; first-time licensing-exam pass rates) against the exchange base (the incoming class). Programs in the bottom tenth collapsed or shrank severely ten times (law) and three times (nursing) as often as others (exploratory).
 - It traces the strain anchors carry (reports/strain_on_the_grid.pdf; exploratory): inside colleges the gap grew in student services and administration, not instruction; states carry about two-thirds of the public gap and the federal government about two-thirds of the for-profit gap; without their anchors 99% of public and 83% of private nonprofit colleges would already be past the point of no return, and nearly all remain open.
 
 ## How to read it
@@ -34,3 +34,4 @@
 - Tell's accuracy comes from the theory's quantities working together (divergence, resource debt, coverage, drift, anchors); the data readings chosen for each layer are proxy selection under pre-registered tests.
 - The meta channel (abnormal staff exit with governance voice) is built and pre-registered for the blind retest against the 2026-27 IPEDS release (July 2027).
 - Every protocol was committed before outcomes were looked up; the full record of earlier versions is in reports/Model evolution.md.
+- How to use RICD in another domain (FDFM and RICS, choosing channels, building slides): how_to_use_ricd/.
