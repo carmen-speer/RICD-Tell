@@ -30,11 +30,21 @@ The full write-ups of these results, with every number, are in [Tell: November 2
 
 ### Reading these results
 
-Anchoring is not a later addition to the theory. The founding thought experiment (the "shaking bowls", first recorded June 2, 2026, and kept in the project's provenance archive), written before any of RICD's mathematics, already holds that a failing high-entropy system can be stabilized only by an outside anchor that permits neither extraction nor displacement, the definition RICD still uses, and those exclusions are what make the claim testable: an extractive parent, such as a for-profit chain, is not an anchor. What the theory did not anticipate is the extent of the overanchoring the data revealed: without their anchors, 99% of public and 83% of private nonprofit colleges would already be past their point of no return. That finding is now the subject of tests registered before their data are opened.
+Choosing the channels: the tri-channel structure of Tell's C-CT tracker
+
+Choosing a data reading for each layer represents proxy selection under pre-registered tests; the meta layer's readings (abnormal staff exit with governance voice) are registered for the blind retest. The annual federal data gives ample warning: v3 scored colleges on their records through 2019 and caught closures that came as late as 2025.
+
+On anchoring:
+
+Anchoring is not a later addition to the theory. One oft the original founding thought experiments (the "Shaking Bowls Thought Experiment," first recorded June 2, 2026, and kept in the project's private provenance archive), written before any of RICD's mathematics, holds that a failing high-entropy system can be stabilized only by an outside anchor that permits neither extraction nor displacement, the definition RICD still uses, and those exclusions are what make the claim testable: an extractive parent, such as a for-profit chain, is not an anchor. What the original theory did not anticipate is the extent of the overanchoring the data revealed: without their anchors, 99% of public and 83% of private nonprofit colleges would already be past their point of no return. That finding is now the subject of tests registered before their data are opened.
+
+On size and sector:
 
 Size and sector are a strong proxy in higher education largely because of anchoring: large and public institutions have state appropriations, system membership, donor bases and political stakes that make a rescue likely, and anchored institutions rarely close. Past break-even, institutions with substantial outside support closed at about a fifth the rate of those without it, while below break-even support made almost no difference, the pattern RICD's point-of-no-return mathematics predicts. So size and sector are a ceiling on overall ranking, not a bar to clear; the test of a distress reader is whether it beats the baselines and sees what the proxy cannot, and Tell does both.
 
-The tracker's accuracy comes from the whole theory working together. Divergence between the official, operational and meta layers, the resource debt that maintaining a gap accumulates, the slide in coverage toward break-even and the anchors that move the point of no return are all RICD quantities defined in the Spine before any test and measured as defined, so finding much of the signal in debt and drift confirms the theory's resource half, not a workaround. Choosing a data reading for each layer is ordinary proxy selection under pre-registered tests; the meta layer's readings (abnormal staff exit with governance voice) are registered for the blind retest. And annual federal data gives ample warning: v3 scored colleges on their records through 2019 and caught closures that came as late as 2025.
+On what the tracker and the anchor sensor mean taken together:
+
+The tracker's accuracy comes from the whole theory working together. Divergence between the official, operational and meta layers, the resource debt that maintaining a gap accumulates, the slide in coverage toward break-even and the anchors that move the point of no return are all RICD quantities defined in the Spine before any test and measured as defined, so finding much of the signal in debt and drift confirms the theory's resource half. The tracker is deliberately kept separate from the anchor sensor, to avoid overfitting for the domain and keep the institutions' true health score a discrete signal read separately from their anchored reading. 
 
 ## The theory and what to read
 
