@@ -155,3 +155,10 @@ The scored outcome of Route A (section 6.1) is the flow reading. The balance-she
 **A1.8 Other sources.** Population and personal income: BEA's state table SAINC1 (line 2, population, Census estimates as republished by BEA; line 1, personal income), from the bulk file SAINC.zip. Unemployment: BLS Local Area Unemployment Statistics, series LAUST{state FIPS}0000000000003 (unemployment rate, not seasonally adjusted), through the public API (version 1), monthly.
 
 **A1.9 Fiscal calendars.** Each state's own fiscal year is used: July to June, except New York (April to March), Texas (September to August), and Alabama and Michigan (October to September). Monthly unemployment is averaged over the fiscal year's months; annual population and personal income are weighted by the months of each calendar year that fall inside the fiscal year.
+
+## Amendment 2 (December 5, 2026): reading rules found in the first runs, before any value was used
+
+Three runs of the test script stopped while reading the Census files, each before any value entered a measure; the reasons are in [`data/strain_test_1/run_error.json`](<../data/strain_test_1/run_error.json>) and the run logs. Each is a property of the files, not a choice about the test:
+
+- **A2.1 No-amount marks.** In the 2005 file some records carry a blank amount, and in the 2006 file a lone "." (a missing-value mark). Both are read as nothing reported, and the count of each, by year, is recorded in `downloads.json`. Any other amount that is not a number stops the run, after every year has been read, with all such marks listed.
+- **A2.2 The District of Columbia.** From fiscal 2007 the Census files carry no state-government record for the District of Columbia. It was already outside the scored test (section 2); it now also drops out of the descriptive accounting of section 5, which needs every year, and the reason is recorded in `results.json`. A missing record for any of the 50 states still stops the run.
