@@ -1,0 +1,577 @@
+{
+ "note": "Strain test 1 (protocols/strain_test_1_protocol.md with Amendment 1). Registered before analysis but not blind: item 23k's descriptive accounting already covered these years, though not in this form.",
+ "written at (UTC)": "2026-12-05T19:59:20.745308+00:00",
+ "verdict": {
+  "pass": false,
+  "routes that pass": [],
+  "routes with beta > 0 at the corrected level (against)": [],
+  "Holm at family level": 0.05,
+  "read at": "lambda = 0 (conservative)"
+ },
+ "primary": {
+  "Route A": {
+   "beta": 0.07095044891296139,
+   "se (CRV1)": 0.06709542322527311,
+   "t": 1.0574558666206637,
+   "p one-sided, beta < 0": 0.8799,
+   "p one-sided, beta > 0": 0.1202,
+   "draws": 9999,
+   "state-years": 750,
+   "states": 50,
+   "columns": [
+    "Sat_A lag1",
+    "load share",
+    "load share lag1",
+    "out share",
+    "unemployment"
+   ],
+   "year effects": true,
+   "power": {
+    "detectable beta (80% power)": -0.20436601811889218,
+    "as a share of the outcome's SD per SD of saturation": 0.15,
+    "simulations per step": 300
+   }
+  },
+  "Route B": {
+   "beta": -0.012680048450442963,
+   "se (CRV1)": 0.01879867666262785,
+   "t": -0.6745181417823499,
+   "p one-sided, beta < 0": 0.2475,
+   "p one-sided, beta > 0": 0.7526,
+   "draws": 9999,
+   "state-years": 750,
+   "states": 50,
+   "columns": [
+    "Sat_A lag1",
+    "load share",
+    "load share lag1",
+    "out share",
+    "unemployment"
+   ],
+   "year effects": true,
+   "power": {
+    "detectable beta (80% power)": -0.08268334067348489,
+    "as a share of the outcome's SD per SD of saturation": 0.1,
+    "simulations per step": 300
+   }
+  },
+  "Holm (beta < 0)": {
+   "B": false,
+   "A": false
+  }
+ },
+ "recession range (S2)": {
+  "A": {
+   "lambda 0": 0.07095044891296139,
+   "lambda 0.25": 0.0843841653970248,
+   "lambda 0.5": 0.09781788188108821,
+   "lambda 0.75": 0.11125159836515162,
+   "lambda 1": 0.12468531484921504
+  },
+  "B": {
+   "lambda 0": -0.012680048450442963,
+   "lambda 0.25": -0.02501879401599847,
+   "lambda 0.5": -0.03735753958155398,
+   "lambda 0.75": -0.049696285147109484,
+   "lambda 1": -0.06203503071266499
+  }
+ },
+ "all models": {
+  "Route A: flow margin, conservative": {
+   "beta": 0.07095044891296139,
+   "se (CRV1)": 0.06709542322527311,
+   "t": 1.0574558666206637,
+   "p one-sided, beta < 0": 0.8799,
+   "p one-sided, beta > 0": 0.1202,
+   "draws": 9999,
+   "state-years": 750,
+   "states": 50,
+   "columns": [
+    "Sat_A lag1",
+    "load share",
+    "load share lag1",
+    "out share",
+    "unemployment"
+   ],
+   "year effects": true,
+   "power": {
+    "detectable beta (80% power)": -0.20436601811889218,
+    "as a share of the outcome's SD per SD of saturation": 0.15,
+    "simulations per step": 300
+   }
+  },
+  "Route B: residents' return, conservative": {
+   "beta": -0.012680048450442963,
+   "se (CRV1)": 0.01879867666262785,
+   "t": -0.6745181417823499,
+   "p one-sided, beta < 0": 0.2475,
+   "p one-sided, beta > 0": 0.7526,
+   "draws": 9999,
+   "state-years": 750,
+   "states": 50,
+   "columns": [
+    "Sat_A lag1",
+    "load share",
+    "load share lag1",
+    "out share",
+    "unemployment"
+   ],
+   "year effects": true,
+   "power": {
+    "detectable beta (80% power)": -0.08268334067348489,
+    "as a share of the outcome's SD per SD of saturation": 0.1,
+    "simulations per step": 300
+   }
+  },
+  "Route A: flow margin, unadjusted": {
+   "beta": 0.12468531484921504,
+   "se (CRV1)": 0.12434619161945493,
+   "t": 1.0027272506326366,
+   "p one-sided, beta < 0": 0.8332,
+   "p one-sided, beta > 0": 0.1669,
+   "draws": 9999,
+   "state-years": 750,
+   "states": 50,
+   "columns": [
+    "Sat_A lag1",
+    "load share",
+    "load share lag1",
+    "out share"
+   ],
+   "year effects": false
+  },
+  "Route B: residents' return, unadjusted": {
+   "beta": -0.06203503071266499,
+   "se (CRV1)": 0.03905824896492458,
+   "t": -1.5882696320660512,
+   "p one-sided, beta < 0": 0.01,
+   "p one-sided, beta > 0": 0.9901,
+   "draws": 9999,
+   "state-years": 750,
+   "states": 50,
+   "columns": [
+    "Sat_A lag1",
+    "load share",
+    "load share lag1",
+    "out share"
+   ],
+   "year effects": false
+  },
+  "secondary: two-year lag, Route A": {
+   "beta": 0.03613533337050253,
+   "se (CRV1)": 0.057779350442959364,
+   "t": 0.625402208461583,
+   "p one-sided, beta < 0": 0.7385,
+   "p one-sided, beta > 0": 0.2616,
+   "draws": 9999,
+   "state-years": 700,
+   "states": 50,
+   "columns": [
+    "Sat_A lag2",
+    "load share",
+    "load share lag1",
+    "out share",
+    "unemployment"
+   ],
+   "year effects": true
+  },
+  "secondary: two-year lag, Route B": {
+   "beta": 0.011289153626394455,
+   "se (CRV1)": 0.018748510388765575,
+   "t": 0.602136030666154,
+   "p one-sided, beta < 0": 0.755,
+   "p one-sided, beta > 0": 0.2451,
+   "draws": 9999,
+   "state-years": 700,
+   "states": 50,
+   "columns": [
+    "Sat_A lag2",
+    "load share",
+    "load share lag1",
+    "out share",
+    "unemployment"
+   ],
+   "year effects": true
+  },
+  "secondary: balance-sheet margin change, Route A": {
+   "beta": -0.11539720343568569,
+   "se (CRV1)": 0.10351393002911159,
+   "t": -1.1147987850836318,
+   "p one-sided, beta < 0": 0.129,
+   "p one-sided, beta > 0": 0.8711,
+   "draws": 9999,
+   "state-years": 750,
+   "states": 50,
+   "columns": [
+    "Sat_A lag1",
+    "load share",
+    "load share lag1",
+    "out share",
+    "unemployment"
+   ],
+   "year effects": true
+  },
+  "secondary: strict reserves balance-sheet change, Route A": {
+   "beta": -0.14123645479946265,
+   "se (CRV1)": 0.10298926477269917,
+   "t": -1.3713706483018044,
+   "p one-sided, beta < 0": 0.1086,
+   "p one-sided, beta > 0": 0.8915,
+   "draws": 9999,
+   "state-years": 750,
+   "states": 50,
+   "columns": [
+    "Sat_A lag1",
+    "load share",
+    "load share lag1",
+    "out share",
+    "unemployment"
+   ],
+   "year effects": true
+  },
+  "secondary: Sat_A strict, Route A": {
+   "beta": 0.21615923494018477,
+   "se (CRV1)": 0.20031790677962363,
+   "t": 1.0790809389696185,
+   "p one-sided, beta < 0": 0.7878,
+   "p one-sided, beta > 0": 0.2123,
+   "draws": 9999,
+   "state-years": 750,
+   "states": 50,
+   "columns": [
+    "Sat_A strict lag1",
+    "load share",
+    "load share lag1",
+    "out share",
+    "unemployment"
+   ],
+   "year effects": true
+  },
+  "secondary: Sat_A strict, Route B": {
+   "beta": -0.02391481436680162,
+   "se (CRV1)": 0.06926694362666178,
+   "t": -0.3452558047847298,
+   "p one-sided, beta < 0": 0.3865,
+   "p one-sided, beta > 0": 0.6136,
+   "draws": 9999,
+   "state-years": 750,
+   "states": 50,
+   "columns": [
+    "Sat_A strict lag1",
+    "load share",
+    "load share lag1",
+    "out share",
+    "unemployment"
+   ],
+   "year effects": true
+  },
+  "secondary: Sat$_A, Route A": {
+   "beta": 0.06805816583606855,
+   "se (CRV1)": 0.07660082439950848,
+   "t": 0.8884782424940227,
+   "p one-sided, beta < 0": 0.7678,
+   "p one-sided, beta > 0": 0.2323,
+   "draws": 9999,
+   "state-years": 750,
+   "states": 50,
+   "columns": [
+    "Sat$_A lag1",
+    "load share",
+    "load share lag1",
+    "out share",
+    "unemployment"
+   ],
+   "year effects": true
+  },
+  "secondary: Sat$_A, Route B": {
+   "beta": -0.0024356640380487735,
+   "se (CRV1)": 0.02174454475073841,
+   "t": -0.11201264804433592,
+   "p one-sided, beta < 0": 0.4543,
+   "p one-sided, beta > 0": 0.5458,
+   "draws": 9999,
+   "state-years": 750,
+   "states": 50,
+   "columns": [
+    "Sat$_A lag1",
+    "load share",
+    "load share lag1",
+    "out share",
+    "unemployment"
+   ],
+   "year effects": true
+  },
+  "secondary: Sat_A (four-year), Route A": {
+   "beta": 0.003400256619890931,
+   "se (CRV1)": 0.06270787640341904,
+   "t": 0.05422375648660202,
+   "p one-sided, beta < 0": 0.5322,
+   "p one-sided, beta > 0": 0.4679,
+   "draws": 9999,
+   "state-years": 750,
+   "states": 50,
+   "columns": [
+    "Sat_A (four-year) lag1",
+    "load share",
+    "load share lag1",
+    "out share",
+    "unemployment"
+   ],
+   "year effects": true
+  },
+  "secondary: Sat_A (four-year), Route B": {
+   "beta": 0.019162283234729707,
+   "se (CRV1)": 0.0238376796908025,
+   "t": 0.8038652873636547,
+   "p one-sided, beta < 0": 0.8142,
+   "p one-sided, beta > 0": 0.1859,
+   "draws": 9999,
+   "state-years": 750,
+   "states": 50,
+   "columns": [
+    "Sat_A (four-year) lag1",
+    "load share",
+    "load share lag1",
+    "out share",
+    "unemployment"
+   ],
+   "year effects": true
+  },
+  "secondary: Sat_A (two-year), Route A": {
+   "beta": 0.15883973384653982,
+   "se (CRV1)": 0.0607490540570718,
+   "t": 2.6146865381198356,
+   "p one-sided, beta < 0": 0.9893,
+   "p one-sided, beta > 0": 0.0108,
+   "draws": 9999,
+   "state-years": 669,
+   "states": 48,
+   "columns": [
+    "Sat_A (two-year) lag1",
+    "load share",
+    "load share lag1",
+    "out share",
+    "unemployment"
+   ],
+   "year effects": true
+  },
+  "secondary: Sat_A (two-year), Route B": {
+   "beta": -0.04475336278275246,
+   "se (CRV1)": 0.029660858466187767,
+   "t": -1.5088357214532264,
+   "p one-sided, beta < 0": 0.0861,
+   "p one-sided, beta > 0": 0.914,
+   "draws": 9999,
+   "state-years": 669,
+   "states": 48,
+   "columns": [
+    "Sat_A (two-year) lag1",
+    "load share",
+    "load share lag1",
+    "out share",
+    "unemployment"
+   ],
+   "year effects": true
+  },
+  "secondary: full-record chronic class, Route A": {
+   "beta": 0.13820412690716827,
+   "se (CRV1)": 0.09688040599673285,
+   "t": 1.4265436388843065,
+   "p one-sided, beta < 0": 0.9473,
+   "p one-sided, beta > 0": 0.0528,
+   "draws": 9999,
+   "state-years": 750,
+   "states": 50,
+   "columns": [
+    "Sat_A lag1",
+    "load share (full record)",
+    "load share (full record) lag1",
+    "out share",
+    "unemployment"
+   ],
+   "year effects": true
+  },
+  "secondary: full-record chronic class, Route B": {
+   "beta": -0.006418763573348691,
+   "se (CRV1)": 0.01606320680625006,
+   "t": -0.39959415643277424,
+   "p one-sided, beta < 0": 0.3293,
+   "p one-sided, beta > 0": 0.6708,
+   "draws": 9999,
+   "state-years": 750,
+   "states": 50,
+   "columns": [
+    "Sat_A lag1",
+    "load share (full record)",
+    "load share (full record) lag1",
+    "out share",
+    "unemployment"
+   ],
+   "year effects": true
+  },
+  "check: per-resident scaling, Route A": {
+   "beta": 81.77235230538211,
+   "se (CRV1)": 397.8926086351412,
+   "t": 0.20551362485942928,
+   "p one-sided, beta < 0": 0.5701,
+   "p one-sided, beta > 0": 0.43,
+   "draws": 9999,
+   "state-years": 750,
+   "states": 50,
+   "columns": [
+    "Sat_A lag1",
+    "load per resident",
+    "load per resident lag1",
+    "out per resident",
+    "unemployment"
+   ],
+   "year effects": true
+  },
+  "check: prior-year revenue scaling, Route A": {
+   "beta": 0.022707280116206197,
+   "se (CRV1)": 0.057227253973633894,
+   "t": 0.39679136319677405,
+   "p one-sided, beta < 0": 0.6524,
+   "p one-sided, beta > 0": 0.3477,
+   "draws": 9999,
+   "state-years": 750,
+   "states": 50,
+   "columns": [
+    "Sat_A lag1",
+    "load prior-year revenue",
+    "load prior-year revenue lag1",
+    "out prior-year revenue",
+    "unemployment"
+   ],
+   "year effects": true
+  },
+  "check: personal-income scaling, Route A": {
+   "beta": -0.00035500016074673456,
+   "se (CRV1)": 0.005975256794986905,
+   "t": -0.05941169943433578,
+   "p one-sided, beta < 0": 0.4645,
+   "p one-sided, beta > 0": 0.5356,
+   "draws": 9999,
+   "state-years": 750,
+   "states": 50,
+   "columns": [
+    "Sat_A lag1",
+    "load personal income",
+    "load personal income lag1",
+    "out personal income",
+    "unemployment"
+   ],
+   "year effects": true
+  },
+  "reverse direction, Route A": {
+   "beta": -0.009023967878038865,
+   "se (CRV1)": 0.015669137115516076,
+   "t": -0.5759071358883602,
+   "p one-sided, beta < 0": 0.2701,
+   "p one-sided, beta > 0": 0.73,
+   "draws": 9999,
+   "state-years": 750,
+   "reading": "saturation in year k on the Route A outcome in year k-1"
+  },
+  "reverse direction, Route B": {
+   "beta": -0.020083917609029174,
+   "se (CRV1)": 0.014246063524209597,
+   "t": -1.4097871720773107,
+   "p one-sided, beta < 0": 0.0727,
+   "p one-sided, beta > 0": 0.9274,
+   "draws": 9999,
+   "state-years": 750,
+   "reading": "saturation in year k on the Route B outcome in year k-1"
+  }
+ },
+ "descriptive": {
+  "correlation of saturation (lag 1) with the load share, scored sample": 0.5239642939591361,
+  "as written, partly mechanical: correlation of Bear with saturation": 0.1280855014491805,
+  "as written, partly mechanical: correlation of Ret with saturation": -0.09105110108856737,
+  "identity: share of each year's rise in load landing in each place, pooled (every unit with a full Census record)": {
+   "dGap": 6.019606074517841,
+   "da_in": 15.583915830358972,
+   "dPin - dPret": -6.523625822449916,
+   "dE_oth + dP_prod": 2.8655779597966333,
+   "-(dW_oth + dOut_nc)": -16.945474042223534
+  },
+  "local governments' share of the change in chronic load, pooled": 0.12665692861441763,
+  "federal strain share (federal payments to colleges chronic as of each year), by year": {
+   "2005": 0.0,
+   "2006": 0.0,
+   "2007": 0.0,
+   "2008": 0.0,
+   "2009": 0.11079275191316575,
+   "2010": 0.148147218266574,
+   "2011": 0.16358196894853905,
+   "2012": 0.18766626895517058,
+   "2013": 0.1975929738542914,
+   "2014": 0.22542311290307523,
+   "2015": 0.24372309288511665,
+   "2016": 0.2431625619219345,
+   "2017": 0.2602596569582995,
+   "2018": 0.26918871032306196,
+   "2019": 0.2975773282472727,
+   "2020": 0.30419123372954304,
+   "2021": 0.3048559268292205,
+   "2022": 0.29918158359148245,
+   "2023": 0.32236920003788333,
+   "2024": 0.32649175007811965
+  },
+  "spending check (IPEDS spending of colleges counted as part of state government / Census higher-education spending), median by year": {
+   "2005": 1.1035006531538227,
+   "2006": 1.092172422961717,
+   "2007": 1.0869002312869793,
+   "2008": 1.0843923459702762,
+   "2009": 1.0765705486686468,
+   "2010": 1.0964825254955535,
+   "2011": 1.1132269945955313,
+   "2012": 1.1042065703779897,
+   "2013": 1.106879683269887,
+   "2014": 1.164334619783961,
+   "2015": 1.1601466868204393,
+   "2016": 1.0931193953295777,
+   "2017": 1.1329559329674943,
+   "2018": 1.1531713184807224,
+   "2019": 1.138546386720869,
+   "2020": 1.1590136798179835,
+   "2021": 1.1711019466167305,
+   "2022": 1.1609487368375513,
+   "2023": 1.1218564273297735,
+   "2024": 1.0795109169869597
+  },
+  "state-years with higher-education aid estimated from IPEDS": 57,
+  "left out of the descriptive accounting (Census state-government record missing in some years)": [
+   "DC"
+  ],
+  "flow and balance-sheet margin changes, correlation": -0.04672537167521794
+ },
+ "settings": {
+  "transition window (years)": 5,
+  "fewest observed years in the window": 4,
+  "m_reset": 2,
+  "chronic run": 3,
+  "fewest years to classify": 5,
+  "fixed denominator years": [
+   2005,
+   2006,
+   2007,
+   2008
+  ],
+  "bootstrap": "restricted wild cluster, Webb weights, 9999 draws",
+  "seed": 20261205,
+  "family alpha": 0.05,
+  "dollars": "fiscal 2024, CPI-U (item 23k deflators)",
+  "fiscal calendars": {
+   "NY": 4,
+   "TX": 9,
+   "AL": 10,
+   "MI": 10,
+   "others": 7
+  },
+  "pension reading": "not run: its source is fixed by a later amendment"
+ },
+ "coverage": {
+  "public colleges in frame": 1798
+ }
+}
