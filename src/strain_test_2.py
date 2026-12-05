@@ -609,7 +609,7 @@ def college_reconciliation(root, out, d, ref):
             atol=1.0,
         )
 
-    sat_rebuilt = sat.reindex(idx).to_numpy()
+    sat_rebuilt = sat.reindex(idx).to_numpy(copy=True)
     sat_rebuilt[d.fy.to_numpy() < 2009] = np.nan
 
     close(sat_rebuilt, d.Sat_A, "college count saturation")
