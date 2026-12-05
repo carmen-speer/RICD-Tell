@@ -1,0 +1,79 @@
+{
+  "structural_checks": true,
+  "accounting_checks": true,
+  "test1_reproduced": true,
+  "college_aggregates_reproduced": true,
+  "payer_decomposition_closed": true,
+  "census_reread_verified": true,
+  "horizon_endpoints_verified": true,
+  "scoring_ready": true,
+  "identity": {
+    "all": {
+      "n": 950,
+      "signed": {
+        "gap": -1.4960177227751514,
+        "transfer": 15.97122397144271,
+        "payment": -2.2427352862152317,
+        "other_in": 2.5344157731518964,
+        "other_out": -13.76688673560422
+      },
+      "absolute": {
+        "gap": 0.3255627199536785,
+        "transfer": 0.21574944536968013,
+        "payment": 0.20186564490304193,
+        "other_in": 0.06412599163412872,
+        "other_out": 0.19269619813947067
+      }
+    },
+    "positive": {
+      "n": 421,
+      "signed": {
+        "gap": 8.831106100588316,
+        "transfer": 8.71540396602393,
+        "payment": -7.077608078434818,
+        "other_in": 0.7718028876605934,
+        "other_out": -10.240704875838023
+      },
+      "absolute": {
+        "gap": 0.3127533435810719,
+        "transfer": 0.2165671438707463,
+        "payment": 0.20471734211658793,
+        "other_in": 0.059850589706159946,
+        "other_out": 0.20611158072543403
+      }
+    },
+    "negative": {
+      "n": 204,
+      "signed": {
+        "gap": 65.23540020543902,
+        "transfer": -25.274256206122175,
+        "payment": -34.30008663269966,
+        "other_in": -4.8355436727759376,
+        "other_out": 0.17448630615876906
+      },
+      "absolute": {
+        "gap": 0.34273738309120166,
+        "transfer": 0.23406630986725016,
+        "payment": 0.19512445204194115,
+        "other_in": 0.057736264154705036,
+        "other_out": 0.17033559084490182
+      }
+    }
+  },
+  "test1_reproduction": {
+    "Y_A": {
+      "beta": 0.07095044891294601,
+      "committed_beta": 0.07095044891296139,
+      "se": 0.06709542322524674,
+      "committed_se": 0.06709542322527311,
+      "n": 750
+    },
+    "Y_B": {
+      "beta": -0.012680048450450641,
+      "committed_beta": -0.012680048450442963,
+      "se": 0.018798676662629164,
+      "committed_se": 0.01879867666262785,
+      "n": 750
+    }
+  }
+}

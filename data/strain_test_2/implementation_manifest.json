@@ -1,0 +1,38 @@
+{
+  "revision": "ae6b232a2b48ecae40273918a146dbf3332bde57",
+  "seed": 20261205,
+  "bootstrap_draws": 9999,
+  "alpha": 0.05,
+  "price_base": 2024,
+  "hashes": {
+    "protocols/strain_test_2_protocol.md": "a9352816d4b4219815899e6acd94f1077b187e8f8dd7461a14bae3cc2222cc15",
+    "protocols/strain_test_1_protocol.md": "beb87140fdf16a9cf6ed5e0fcf851db1a17c80173182094b075c31b9aa46397d",
+    "src/strain_test_1.py": "cd9afe39df639900df7cbb43d344a20c6318c6cf8c084c72072c7031893a6e39",
+    "src/strain_test_2.py": "1f956ec4cbfc1e4bedb43bce504e84968548e976d6b0908baa943a405f2bd648",
+    "src/ending types.py": "0d977a9e83618e5e48b788627e55c5182f6536703b503bc55d63368c2d799f9f",
+    "src/anchor efficiency.py": "9a579530207e41de0210ebfe383ca6015113b8f1d8aac3c504a3962a4a058329",
+    "data/strain_test_1/state_years.csv": "7244b25a144d31d1fbc333304d10fc284aa1ad33048d93a3885e74e60e33a2bc",
+    "data/strain_test_1/identity.csv": "38a384a2dc4932432ba9d165731fd591edea041eb391cd9b7fbbe2735f46abeb",
+    "data/strain_test_1/results.json": "28545322fbc4a7abe71e2a5c6b7ec7cefda31d642787494a505c2508e46b16fb",
+    "data/strain_test_1/downloads.json": "a7becc26e0ddafa3a357eca12018c8c49ddb6ba700ee9504aa399eff362e2fd2",
+    "data/strain_test_1/college_coverage.json": "45c682aa1e7fdd30c1537e68572127776a55e7a7e550d2a08876708851b1943a",
+    "data/strain_test_1/field_check.json": "86ad66fb73d36858e79a89e10e20beebad89da2a7ed1b3f17994bc3e15139779",
+    "data/strain_test_1/field_check_2.json": "6155b22a2e7e5c715bae4d96478a99b0ca5f3bfc620fc42d081c496c18d74137",
+    "data/grid_strain/college_payers.csv": "7fc90c5ec32ca5b2382b4ce07f1a004b901f9e13fc6fac96be7215c0a71d2e4b",
+    "data/grid_strain/results.json": "ea01c879e4d2adc4868d28f97466f95fa41ba1b26a1c8971288610bfe7552abd",
+    "data/anchor efficiency/college classes.csv": "e7f1f2711c4aad90139125039afbbc86b5c4b38eee8d492e333063bea5d39fd6"
+  },
+  "missing_manifest_files": [],
+  "numerical_tolerances": {
+    "reproduction_rtol": 1e-08,
+    "identity_absolute_dollars": 1.0,
+    "identity_relative": 1e-10
+  },
+  "inference": {
+    "standard_error": "CRV1",
+    "confidence_interval": "cluster-t, two-sided",
+    "bootstrap": "restricted wild cluster-t",
+    "bootstrap_weights": "Webb",
+    "power": "design-based noncentral-t approximation"
+  }
+}
