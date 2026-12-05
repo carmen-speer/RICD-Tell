@@ -87,3 +87,43 @@ Proposed script: src/strain_test_2.py. Outputs under data/strain_test_2/: state_
 ## 13. Registration status and limitations
 
 This is a historical follow-up informed by Test 1, not independent confirmation. Freeze the protocol and implementation mappings before new regressions. Future unseen fiscal years may support prospective confirmation; a single additional year cannot independently confirm a five-year forward outcome. The five-year transition proxy is not direct entropy measurement. Observational associations do not establish causal displacement, opportunity cost, or net welfare loss. The four-outcome family, broader primary estimand and horizons are proposed design choices. Complete source rows and exact field mappings have not yet been computationally validated; this protocol does not certify implementation readiness or report new results.
+
+## Amendment 1 (December 5, 2026)
+
+Registered before the first complete run. It implements sections 5, 6, 10 and 12 where the provisional implementation did not, adds the sensitivities and audits named below, and records one erratum in Test 1. It changes no hypothesis, primary outcome, sign, specification, family, seed or alpha.
+
+### A1.1 Route D: the registered outcome from the college level
+
+Section 5 requires that missing payment observations not be read as zero and that real entry and exit be kept apart from them. Test 1's state totals of payments to chronic colleges do neither: a college without a payer row in a year drops out of that year's total, so its absence reads as an exit and its return as an entry. Route D's primary outcome is therefore built from the college-level decomposition. For each state and fiscal year t, over colleges in the real-time chronic class at t-1 or t: a college absent from that fiscal year's IPEDS header file (the frozen reader's year convention) is closed or not yet open, and its payments that year are zero, a real exit or entry; a college present in the header file without a payer row is unresolved and left out of that year's change; every other college is resolved. D = (change in real local plus federal payments over resolved colleges) / OSRbar, continuing, entering and exiting colleges summed. The decomposition must close exactly in every state-year. Test 1's state totals are reported as a comparison ("Dagg"), together with the numbers of continuing, entering, exiting and unresolved colleges.
+
+### A1.2 Payer pass-through (sensitivities; the primary is unchanged)
+
+(a) Local payments net of state pass-through: each college's local payment in a state-year is multiplied by 1 - r, where r = min(1, state higher-education aid to local governments / local payments to all public colleges in the state), the aid being Census M18 + Q18 + S18 as removed in Test 1 ("higher-ed aid removed"). (b) Federal payments without Pell grants, using the payer file's "of federal: Pell" column, since Pell follows students rather than shifting a burden to the federal government. Both are reported beside the primary D, under the same resolution rule.
+
+### A1.3 Route E functional categories (exploratory)
+
+Census function codes from the Government Finance and Employment Classification Manual, applied to every expenditure item of types E, F, G, J, M, Q and S inside the frozen Test 1 boundary: elementary and secondary education, 12; health and hospitals, 32, 36, 38; transportation, 01, 44, 45, 47, 60; public welfare, 67, 68, 74, 75, 77, 79; other non-higher-education, the remainder of Route E's frozen non-higher-education, non-interest total. The categories are mutually exclusive and sum to Route E exactly, which the script verifies. Each category's change over OSRbar is regressed under the broader specification and reported whatever its result.
+
+### A1.4 Census coverage audit and Route C measurement rule
+
+Test 1 reads a Census item a state does not report as zero. The script re-reads the Census files through Test 1's own reader (SHA-256 checked), verifies the re-read against Test 1's W in every state-year, and records which stock items (W01, W31, W61, 44T, 49U, 64V) each state-year reports. Route C is re-estimated on differences whose two years both report every stock item. If more than 10 percent of the scored annual differences of Route C touch an unreported stock item, the verdicts of Routes C and F (which is built from C) are reported as measurement failure (section 11). The number of college-years whose holdings could not be removed because the college files the F2 form is reported.
+
+### A1.5 Historical location and control (sensitivity)
+
+Each college-year is placed by that fiscal year's header record (state from FIPS) and counted only in years its control is public; where that year's record is absent, Test 1's latest-record placement is kept and counted. Saturation is rebuilt under this placement, Route D's secondary payments are summed under it (Test 1's state-total form, labeled as such), and the four primary routes are refitted with this saturation.
+
+### A1.6 Reproduction and scoring gates
+
+Before any primary estimate: (1) Test 1's two primary conservative estimates are refitted and must match the committed coefficient and CRV1 standard error to a relative tolerance of 1e-8, with the same sample size; (2) the college-level state totals and count saturation must reproduce Test 1's in every state-year; (3) the payer decomposition must close; (4) the Census re-read must reproduce Test 1's W; (5) horizon windows must end by 2024. Any failure stops the run before scoring. When every gate passes, the registered verdict of section 11 is issued: each route pass, no pass, unestimable or measurement failure; no pass is inconclusive absent an equivalence margin.
+
+### A1.7 Erratum in Test 1 (recorded, not rerun)
+
+Test 1's Amendment 1 describes general expenditure as excluding "liquor stores (87) and utilities (91 to 94)". In the Census classification, function 87 is water transport and terminals, and liquor stores are function 90. Test 1's general expenditure therefore left out water transport and included liquor-store spending. Test 1 is not rerun. Strain Test 2 keeps the frozen boundary for Route E, as registered, reports both functions' shares of general expenditure, and reports Route E under the Census boundary (water transport in, liquor stores out) as a sensitivity.
+
+### A1.8 Software and outputs
+
+The workflow uses Python 3.11.18 and the locked package list of Test 1 ("requirements v2 lock.txt"). Outputs are committed to data/strain_test_2/ and also kept as a run artifact. Census item columns D and U are renamed D_census and U_census in the outputs so that Route D and unemployment are unambiguous.
+
+### A1.9 Disclosure
+
+This amendment is not blind. While the provisional implementation was being reviewed, provisional estimates of the four primary routes were computed (including Route D in Test 1's state-total form) to locate runtime errors, and plumbing tests were run on stand-in data. None was used to choose any element of this amendment; each element above follows from the protocol's text or from the reviewed code alone.
