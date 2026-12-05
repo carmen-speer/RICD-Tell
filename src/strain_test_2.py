@@ -6,10 +6,13 @@ Run:
     python src/strain_test_2.py
 
 Dependencies:
-    numpy pandas scipy requests
+    the locked package list of Test 1 ("requirements v2 lock.txt"),
+    Python 3.11.18; run through .github/workflows/strain_test_2.yml.
 
 Frozen protocol:
-    protocols/strain_test_2_protocol.md
+    protocols/strain_test_2_protocol.md, with Amendment 1
+    (college-level Route D, pass-through and historical sensitivities,
+    Census coverage audit and functional categories, reproduction gates).
 
 All outputs are written to data/strain_test_2.
 Test 1 files are read-only.
@@ -71,6 +74,29 @@ CONDITIONAL = ["L", "L1", "O", "U"]
 PRE_EXPOSURE = ["L2", "O2", "U2"]
 
 EXCLUSIONS = []
+
+# Route E's functional categories (Amendment 1), Census function codes from
+# the Government Finance and Employment Classification Manual. Categories
+# are mutually exclusive; "other non-HE" is the rest of the frozen Test 1
+# non-higher-education, non-interest boundary, so the categories sum to
+# Route E exactly. Functions 87 and 91-94 are outside that frozen boundary.
+FUNCTION_MAP = {
+    "elementary and secondary education": {"12"},
+    "health and hospitals": {"32", "36", "38"},
+    "transportation": {"01", "44", "45", "47", "60"},
+    "public welfare": {"67", "68", "74", "75", "77", "79"},
+}
+
+# Amendment 1: Route C's verdict is reported as measurement failure if
+# more than this share of its scored annual differences touch a stock item
+# the Census file does not report (which Test 1 reads as zero).
+C_MEASUREMENT_FAILURE_SHARE = 0.10
+
+# Test 1's committed primary estimates, reproduced exactly as a gate.
+TEST1_PRIMARY = {
+    "Y_A": "Route A: flow margin, conservative",
+    "Y_B": "Route B: residents' return, conservative",
+}
 
 
 def clean(obj):
@@ -205,6 +231,12 @@ def prepare(root, out):
     d = pd.read_csv(base / "state_years.csv")
     d = d.sort_values(["state", "fy"]).reset_index(drop=True)
 
+    # Census item columns "D" (intergovernmental revenue from local
+    # governments) and "U" (miscellaneous revenue) would otherwise be
+    # overwritten by Route D and by unemployment; keep them under
+    # unambiguous names.
+    d = d.rename(columns={"D": "D_census", "U": "U_census"})
+
     require(
         not d.duplicated(["state", "fy"]).any(),
         "Duplicate state-year keys",
@@ -312,15 +344,20 @@ def prepare(root, out):
 
     # D: payer expenditure.
 
+    # Test 1's state totals of payments to chronic colleges. A college
+    # with no payer row in a year simply drops out of these totals, so
+    # their changes mix real payment changes with missing observations.
+    # They are kept as a reported comparison; the registered Route D
+    # outcome is built from the college-level decomposition
+    # (college_reconciliation), which keeps missing apart from exit.
     for key, col in [
-        ("D1", "local load"),
-        ("D2", "federal load"),
-        ("Dstate", "Load"),
+        ("D1agg", "local load"),
+        ("D2agg", "federal load"),
+        ("Dstateagg", "Load"),
     ]:
         d[key] = diff(d, real(d[col])) / den
 
-    d["D"] = d.D1 + d.D2
-    d["Dtotal"] = d.D + d.Dstate
+    d["Dagg"] = d.D1agg + d.D2agg
 
     total = d.Load + d["local load"] + d["federal load"]
 
@@ -351,6 +388,7 @@ def prepare(root, out):
     d["S2"] = lag(d, d.Sat_A, 2)
 
     d["U"] = d.unemployment
+    d["personal income real"] = d["personal income"] * d.deflator
     d["U1"] = lag(d, d.U)
     d["U2"] = lag(d, d.U, 2)
 
@@ -371,31 +409,6 @@ def prepare(root, out):
         d["Y_A balance sheet"],
         "Route A balance sheet",
     )
-
-    # F: complete forward windows, never extrapolated.
-
-    for y in ["C3", "Cstrict", "D", "E", "Y_A", "Y_B"]:
-        for h in (1, 3, 5):
-            d[f"{y}_h{h}"] = window(
-                d, d[y], [-j for j in range(h)]
-            )
-
-            require(
-                d.loc[d.fy > 2025 - h, f"{y}_h{h}"]
-                .isna().all(),
-                f"Horizon endpoint error: {y}, {h}",
-            )
-
-        for j in range(5):
-            d[f"{y}_onset{j}"] = lag(d, d[y], -j)
-
-    for h in (1, 3, 5):
-        d[f"F{h}"] = d[f"C3_h{h}"]
-
-    for h in (3, 5):
-        d[f"exposure{h}"] = window(
-            d, d.Sat_A, list(range(1, h + 1))
-        )
 
     # Real-dollar identity reconciliation.
 
@@ -483,11 +496,49 @@ def load_reference(root):
     return module
 
 
+def add_windows(d):
+    """Forward windows and onset leads (Route F, horizon analysis),
+    built after Route D's registered outcome exists."""
+
+    # F: complete forward windows, never extrapolated.
+
+    for y in ["C3", "Cstrict", "D", "E", "Y_A", "Y_B"]:
+        for h in (1, 3, 5):
+            d[f"{y}_h{h}"] = window(
+                d, d[y], [-j for j in range(h)]
+            )
+
+            require(
+                d.loc[d.fy > 2025 - h, f"{y}_h{h}"]
+                .isna().all(),
+                f"Horizon endpoint error: {y}, {h}",
+            )
+
+        for j in range(5):
+            d[f"{y}_onset{j}"] = lag(d, d[y], -j)
+
+    for h in (1, 3, 5):
+        d[f"F{h}"] = d[f"C3_h{h}"]
+
+    for h in (3, 5):
+        d[f"exposure{h}"] = window(
+            d, d.Sat_A, list(range(1, h + 1))
+        )
+
+    return d
+
+
 def college_reconciliation(root, out, d, ref):
     """
-    Reconstruct frozen Test 1 college classifications using its own reader.
+    Reconstruct frozen Test 1 college classifications using its own reader,
+    verify them against Test 1's committed state totals, and build the
+    registered Route D outcome from the college level.
 
-    Never interpret a missing payment as zero in the audited cohort.
+    A missing payer record is never read as zero. A college absent from
+    that year's IPEDS header file is closed (or not yet open), and its
+    payments that year are truly zero: an actual exit or entry. A college
+    present in the header file but without a payer row is unresolved and
+    left out of that year's change.
     """
 
     path = root / "data/grid_strain/college_payers.csv"
@@ -511,6 +562,7 @@ def college_reconciliation(root, out, d, ref):
         "state_payment": "paid by state (nominal $)",
         "local_payment": "paid by local (nominal $)",
         "federal_payment": "paid by federal (nominal $)",
+        "pell": "of federal: Pell (nominal $)",
     }
 
     for target, source in payer_columns.items():
@@ -534,6 +586,7 @@ def college_reconciliation(root, out, d, ref):
     )
 
     records = []
+    fallbacks = 0
 
     for u, c in colleges.items():
         for fy in range(2005, 2025):
@@ -546,6 +599,26 @@ def college_reconciliation(root, out, d, ref):
 
             row = p.loc[key] if present else None
 
+            header = hd.get(fy)
+            hrow = header.get(u) if header is not None else None
+
+            # Historical assignment: that year's header record, else the
+            # Test 1 (latest-record) assignment.
+            hist_state = None
+            hist_public = None
+            if hrow is not None:
+                hist_state = ref.BY_FIPS.get(
+                    ref.s1.fips(hrow.get("FIPS")).zfill(2)
+                )
+                hist_public = hrow.get("CONTROL") == "1"
+            if hist_state is None:
+                hist_state = c["state"]
+                fallbacks += 1
+            if hist_public is None:
+                hist_public = True
+
+            ex = c["extra"].get(fy, {})
+
             records.append({
                 "unitid": str(u),
                 "state": c["state"],
@@ -555,6 +628,14 @@ def college_reconciliation(root, out, d, ref):
                 "nt_strict": bool(strict["NT"]),
                 "finance_observed": fy in c["series"],
                 "payer_observed": present,
+                # 1 in the header file, 0 absent from it, NaN no file
+                "in_header": (
+                    np.nan if header is None
+                    else float(hrow is not None)
+                ),
+                "hist_state": hist_state,
+                "hist_public": bool(hist_public),
+                "form": ex.get("form"),
                 "state_payment": (
                     row.state_payment if present else np.nan
                 ),
@@ -564,19 +645,23 @@ def college_reconciliation(root, out, d, ref):
                 "federal_payment": (
                     row.federal_payment if present else np.nan
                 ),
+                "pell": (
+                    row.pell if present else np.nan
+                ),
             })
 
     c = pd.DataFrame(records)
 
     c.to_csv(out / "college_years.csv", index=False)
 
-    names = list(payer_columns)
+    names = ["state_payment", "local_payment", "federal_payment"]
 
     c["payer_complete"] = c[names].notna().all(axis=1)
 
-    # Reproduce Test 1 using its frozen eligibility boundary.
-    # Do not substitute these reconstructed zero-filled values
-    # into audited cohort estimates.
+    # ---- Reproduce Test 1's state totals and saturation exactly.
+    # Test 1 counts a college in a year when it has a payer row, so these
+    # checks use that boundary; the reconstructed values are not used as
+    # zero-filled observations below.
 
     observed = c[c.payer_observed].copy()
 
@@ -603,7 +688,7 @@ def college_reconciliation(root, out, d, ref):
     ]:
         close(
             aggregate[new].reindex(idx, fill_value=0).to_numpy(),
-            d[old],
+            d[old].to_numpy(),
             f"college aggregate {old}",
             rtol=1e-8,
             atol=1.0,
@@ -612,44 +697,68 @@ def college_reconciliation(root, out, d, ref):
     sat_rebuilt = sat.reindex(idx).to_numpy(copy=True)
     sat_rebuilt[d.fy.to_numpy() < 2009] = np.nan
 
-    close(sat_rebuilt, d.Sat_A, "college count saturation")
+    close(sat_rebuilt, d.Sat_A.to_numpy(), "college count saturation")
 
-    # Cohort decomposition. A missing payer record is not an exit.
+    # ---- Pass-through: the share of local payments that is state
+    # higher-education aid to local governments (Census M18+Q18+S18, the
+    # "higher-ed aid removed" of Test 1), applied to each college's local
+    # payment in that state-year; capped at 1.
+
+    ratio = (
+        d["higher-ed aid removed"]
+        / d["local payments"].where(d["local payments"] > 0)
+    ).clip(lower=0.0, upper=1.0).fillna(0.0)
 
     c = c.merge(
-        d[["state", "fy", "deflator", "OSRbar"]],
+        d[["state", "fy", "deflator", "OSRbar"]].assign(
+            passthrough_ratio=ratio.to_numpy()
+        ),
         on=["state", "fy"],
         how="inner",
         validate="many_to_one",
     )
 
-    for col in names:
+    c["federal_nopell"] = c.federal_payment - c.pell
+    c["local_net"] = c.local_payment * (1.0 - c.passthrough_ratio)
+
+    value_columns = names + ["federal_nopell", "local_net"]
+
+    for col in value_columns:
         c[col + "_real"] = c[col] * c.deflator
+
+    # ---- Cohort decomposition with exits and entries kept apart from
+    # missing observations.
 
     rows = []
 
     for state, group in c.groupby("state"):
+        group = group.set_index("unitid")
         for fy in range(2006, 2025):
-            prev = group[group.fy == fy - 1].set_index("unitid")
-            curr = group[group.fy == fy].set_index("unitid")
+            a = group[group.fy == fy - 1]
+            b = group[group.fy == fy]
 
-            both = prev.index.intersection(curr.index)
+            both = a.index.intersection(b.index)
+            a = a.loc[both]
+            b = b.loc[both]
 
-            a = prev.loc[both]
-            b = curr.loc[both]
+            # open = in that year's header file; closed = absent from it
+            a_closed = a.in_header.eq(0.0)
+            b_closed = b.in_header.eq(0.0)
 
-            # Known chronic membership at each endpoint.
+            a_ok = a.payer_complete | a_closed
+            b_ok = b.payer_complete | b_closed
+
+            a_member = a.chronic & a.payer_complete
+            b_member = b.chronic & b.payer_complete
+
             relevant = a.chronic | b.chronic
 
-            missing = relevant & ~(
-                a.payer_complete & b.payer_complete
-            )
+            good = relevant & a_ok & b_ok
+            unresolved = relevant & ~(a_ok & b_ok)
 
-            good = relevant & ~missing
-
-            continuing = good & a.chronic & b.chronic
-            entering = good & ~a.chronic & b.chronic
-            exiting = good & a.chronic & ~b.chronic
+            continuing = good & a_member & b_member
+            entering = good & ~a_member & b_member
+            exiting = good & a_member & ~b_member
 
             r = {
                 "state": state,
@@ -657,25 +766,30 @@ def college_reconciliation(root, out, d, ref):
                 "continuing_n": int(continuing.sum()),
                 "entering_n": int(entering.sum()),
                 "exiting_n": int(exiting.sum()),
-                "unresolved_n": int(missing.sum()),
+                "unresolved_n": int(unresolved.sum()),
             }
 
             den = float(b.OSRbar.iloc[0])
 
-            for col in names:
+            for col in value_columns:
                 key = col + "_real"
 
-                cont = (
-                    b.loc[continuing, key]
-                    - a.loc[continuing, key]
-                ).sum()
+                av = a[key].where(a.payer_complete, 0.0)
+                bv = b[key].where(b.payer_complete, 0.0)
 
-                ent = b.loc[entering, key].sum()
-                ext = -a.loc[exiting, key].sum()
+                require(
+                    av[good & a_member].notna().all()
+                    and bv[good & b_member].notna().all(),
+                    f"Missing payment in resolved cohort {state} {fy} {col}",
+                )
+
+                cont = (bv[continuing] - av[continuing]).sum()
+                ent = bv[entering].sum()
+                ext = -av[exiting].sum()
 
                 direct = (
-                    b.loc[good & b.chronic, key].sum()
-                    - a.loc[good & a.chronic, key].sum()
+                    bv[good & b_member].sum()
+                    - av[good & a_member].sum()
                 )
 
                 close(
@@ -690,15 +804,6 @@ def college_reconciliation(root, out, d, ref):
                 r[col + "_exit"] = ext / den
                 r[col + "_resolved_change"] = direct / den
 
-            r["Dcontinuing"] = (
-                r["local_payment_continuing"]
-                + r["federal_payment_continuing"]
-            )
-
-            r["Lcontinuing_change"] = r[
-                "state_payment_continuing"
-            ]
-
             rows.append(r)
 
     cohort = pd.DataFrame(rows)
@@ -707,30 +812,6 @@ def college_reconciliation(root, out, d, ref):
         out / "payer_cohort_decomposition.csv", index=False
     )
 
-    coverage = {
-        "college_frame": meta,
-        "header_files_used": hd_used,
-        "header_files_missing": hd_missing,
-        "college_years": len(c),
-        "chronic_years": int(c.chronic.sum()),
-        "chronic_missing_payer_years": int(
-            (c.chronic & ~c.payer_complete).sum()
-        ),
-        "unresolved_cohort_pairs": int(
-            cohort.unresolved_n.sum()
-        ),
-        "count_saturation_reproduced": True,
-        "payer_aggregates_reproduced": True,
-        "historical_location_control_verified": False,
-        "pass_through_verified": False,
-        "notes": [
-            "Frozen Test 1 latest-header assignment retained.",
-            "Missing payer records are not assigned zero "
-            "in cohort decomposition.",
-            "Payer sums are not consolidated social costs.",
-        ],
-    }
-
     d = d.merge(
         cohort,
         on=["state", "fy"],
@@ -738,7 +819,228 @@ def college_reconciliation(root, out, d, ref):
         validate="one_to_one",
     )
 
+    # ---- Route D, registered outcome (protocol section 5): the change in
+    # real local plus federal payments to the real-time chronic
+    # population, over resolved colleges, scaled by OSRbar.
+
+    d["D1"] = d.local_payment_resolved_change
+    d["D2"] = d.federal_payment_resolved_change
+    d["Dstate"] = d.state_payment_resolved_change
+    d["D"] = d.D1 + d.D2
+    d["Dtotal"] = d.D + d.Dstate
+    d["Dcontinuing"] = (
+        d.local_payment_continuing + d.federal_payment_continuing
+    )
+    d["Lcontinuing_change"] = d.state_payment_continuing
+
+    # pass-through sensitivities (Amendment 1)
+    d["D_netlocal"] = (
+        d.local_net_resolved_change + d.federal_payment_resolved_change
+    )
+    d["D_nopell"] = (
+        d.local_payment_resolved_change
+        + d.federal_nopell_resolved_change
+    )
+
+    # ---- Historical location and control (sensitivity): each college
+    # placed by that year's header record, and counted only in years its
+    # control is public.
+
+    hist = c[c.payer_observed & c.hist_public].copy()
+
+    for col in names:
+        hist[col] = hist[col].fillna(0.0)
+
+    h_anch = hist[hist.finance_observed & (hist.state_payment > 0)]
+    s_hist = h_anch.groupby(["hist_state", "fy"]).nt.mean()
+    s_hist.index = s_hist.index.set_names(["state", "fy"])
+
+    h_chronic = hist[hist.chronic].copy()
+    h_chronic["secondary_real"] = (
+        (h_chronic.local_payment + h_chronic.federal_payment)
+        * h_chronic.deflator
+    )
+    sec_hist = h_chronic.groupby(["hist_state", "fy"]).secondary_real.sum()
+    sec_hist.index = sec_hist.index.set_names(["state", "fy"])
+
+    d["Sat_A_hist"] = s_hist.reindex(idx).to_numpy(copy=True)
+    d.loc[d.fy < 2009, "Sat_A_hist"] = np.nan
+    d["S_hist"] = lag(d, d.Sat_A_hist)
+    d["secondary_hist_real"] = (
+        sec_hist.reindex(idx, fill_value=0.0).to_numpy(copy=True)
+    )
+    d["D_hist"] = diff(d, d.secondary_hist_real) / d.OSRbar
+
+    coverage = {
+        "college_frame": meta,
+        "header_files_used": hd_used,
+        "header_files_missing": hd_missing,
+        "college_years": int(len(c)),
+        "chronic_years": int(c.chronic.sum()),
+        "chronic_years_without_payer_row": int(
+            (c.chronic & ~c.payer_complete).sum()
+        ),
+        "of_which_absent_from_header_(closed)": int(
+            (c.chronic & ~c.payer_complete & c.in_header.eq(0.0)).sum()
+        ),
+        "unresolved_college_pairs": int(cohort.unresolved_n.sum()),
+        "state_years_with_unresolved_pairs": int(
+            (cohort.unresolved_n > 0).sum()
+        ),
+        "entries": int(cohort.entering_n.sum()),
+        "exits": int(cohort.exiting_n.sum()),
+        "historical_assignment_fallbacks_to_latest_record": int(fallbacks),
+        "college_years_moved_state_under_historical_assignment": int(
+            (c.hist_state != c.state).sum()
+        ),
+        "college_years_not_public_under_historical_assignment": int(
+            (~c.hist_public).sum()
+        ),
+        "part_of_state_colleges_on_F2_(holdings_not_removed),_college_years": int(
+            (
+                (c.state_payment > c.local_payment)
+                & c.form.eq("F2")
+            ).sum()
+        ),
+        "count_saturation_reproduced": True,
+        "payer_aggregates_reproduced": True,
+        "notes": [
+            "Primary placement is Test 1's latest-header assignment; "
+            "historical assignment is a sensitivity.",
+            "Missing payer records are never read as zero; closures "
+            "(absent from the header file) are real exits.",
+            "Payer sums are not consolidated social costs.",
+        ],
+    }
+
     return d, coverage
+
+
+def census_audit(ref, d, out):
+    """
+    Re-read the Census state files through Test 1's own reader (SHA-256
+    checked), verify them against Test 1, and record (1) which stock items
+    each state-year actually reports, since Test 1 reads an absent item as
+    zero, (2) Route E's frozen functional categories, and (3) the size of
+    the general-expenditure boundary erratum (function 87 is water
+    transport and terminals, 90 is liquor stores).
+    """
+
+    raw = ref.census()
+
+    stock_codes = ["W01", "W31", "W61", "44T", "49U", "64V"]
+
+    def fn(k):
+        return k[1:3] if k[1:3].isdigit() else None
+
+    def fsum(c, codes):
+        return sum(
+            v for k, v in c.items()
+            if k[0] in "EFGJMQS" and fn(k) in codes
+        )
+
+    rows = []
+
+    for fy, states in raw.items():
+        for s, c in states.items():
+            if s == "DC":
+                continue
+            it = ref.items(c)
+            row = {"state": s, "fy": int(fy)}
+            missing = [k for k in stock_codes if k not in c]
+            row["stock_items_missing"] = ";".join(missing)
+            row["stock_complete"] = not missing
+            row["interest_reported"] = "I89" in c
+            row["general_expenditure"] = it["general expenditure"]
+            row["higher_ed_institutional"] = it["higher-ed institutional"]
+            for name, codes in FUNCTION_MAP.items():
+                row["fn: " + name] = fsum(c, codes)
+            row["function 87 (water transport)"] = fsum(c, {"87"})
+            row["function 90 (liquor stores)"] = fsum(c, {"90"})
+            rows.append(row)
+
+    a = pd.DataFrame(rows)
+
+    d = d.merge(a, on=["state", "fy"], how="left", validate="one_to_one")
+
+    require(
+        d.general_expenditure.notna().all(),
+        "Census re-read lacks a scored state-year",
+    )
+
+    # The re-read must give Test 1's W exactly.
+    w = (
+        d.general_expenditure
+        - d.higher_ed_institutional
+        - d["higher-ed aid removed"]
+        - d["state student grants, public colleges"]
+        + d.Out
+    )
+    close(w, d.W, "Census re-read against Test 1 W", rtol=1e-8, atol=1.0)
+
+    den = d.OSRbar
+
+    def real(x):
+        return x * d.deflator
+
+    gnh = d.W - d.Out - d.I89
+
+    named = 0.0
+    for name in FUNCTION_MAP:
+        d["E: " + name] = diff(d, real(d["fn: " + name])) / den
+        named = named + d["fn: " + name]
+
+    d["fn: other non-HE"] = gnh - named
+    d["E: other non-HE"] = diff(d, real(d["fn: other non-HE"])) / den
+
+    close(
+        sum(d["E: " + k] for k in list(FUNCTION_MAP) + ["other non-HE"]),
+        d.E,
+        "functional categories sum to Route E",
+        rtol=1e-8,
+        atol=1e-9,
+    )
+
+    # erratum sensitivity: the general-expenditure boundary as the Census
+    # defines it (water transport in, liquor stores out)
+    gnh_census = gnh + d["function 87 (water transport)"] - d["function 90 (liquor stores)"]
+    d["E_census_boundary"] = diff(d, real(gnh_census)) / den
+
+    d["stock_complete_pair"] = (
+        d.stock_complete & lag(d, d.stock_complete.astype(float)).eq(1.0)
+    )
+
+    a.to_csv(out / "census_audit.csv", index=False)
+
+    scored = d[d.fy >= 2010]
+
+    audit = {
+        "state_years_read": int(len(a)),
+        "scored_state_years_with_a_missing_stock_item": int(
+            (~scored.stock_complete).sum()
+        ),
+        "scored_C_differences_touching_a_missing_stock_item": int(
+            (~scored.stock_complete_pair).sum()
+        ),
+        "share_of_scored_C_differences_touching_a_missing_stock_item": float(
+            (~scored.stock_complete_pair).mean()
+        ),
+        "missing_by_item": {
+            k: int((~a.stock_complete & a.stock_items_missing.str.contains(k)).sum())
+            for k in stock_codes
+        },
+        "state_years_without_interest_reported": int((~a.interest_reported).sum()),
+        "function_87_share_of_general_expenditure": float(
+            a["function 87 (water transport)"].sum() / a.general_expenditure.sum()
+        ),
+        "function_90_share_of_general_expenditure": float(
+            a["function 90 (liquor stores)"].sum() / a.general_expenditure.sum()
+        ),
+        "census_reread_matches_test_1": True,
+        "functional_categories_close": True,
+    }
+
+    return d, audit
 
 
 def eligible(d, columns, label):
@@ -1261,6 +1563,61 @@ def sensitivity_analysis(d):
     return results
 
 
+def amendment_sensitivities(d):
+    """Sensitivities registered by Amendment 1."""
+
+    results = []
+
+    results.append(fit(
+        d[d.stock_complete_pair], "C3", ["U"], -1,
+        "C: complete stock records only",
+    ))
+
+    for y, label in [
+        ("D_netlocal", "D: local payments net of state pass-through"),
+        ("D_nopell", "D: federal payments without Pell"),
+        ("Dagg", "D: Test 1 state totals (missing rows not separated)"),
+    ]:
+        results.append(fit(d, y, ["U"], 1, label))
+
+    for route, (y, sign) in PRIMARY.items():
+        controls = ["U1"] if route == "F" else ["U"]
+        outcome = "D_hist" if route == "D" else y
+        results.append(fit(
+            d, outcome, controls, sign,
+            f"{route}: historical location and control",
+            exposure="S_hist",
+        ))
+
+    results.append(fit(
+        d, "E_census_boundary", ["U"], -1,
+        "E: Census general-expenditure boundary (erratum check)",
+    ))
+
+    return results
+
+
+def reproduce_test1(root, d):
+    """Gate: Test 1's two primary estimates, refit here, must match the
+    committed results exactly (coefficient and CRV1 standard error)."""
+
+    committed = read_json(root / "data/strain_test_1/results.json")["all models"]
+
+    report = {}
+
+    for y, label in TEST1_PRIMARY.items():
+        r = fit(d, y, ["L", "L1", "O", "U"], -1, f"test1_{y}", draws=0)
+        require(r.get("status") == "estimated", f"Test 1 refit failed: {y}")
+        old = committed[label]
+        close(r["beta"], old["beta"], f"Test 1 beta {y}", rtol=1e-8, atol=1e-12)
+        close(r["se"], old["se (CRV1)"], f"Test 1 SE {y}", rtol=1e-8, atol=1e-12)
+        require(r["n"] == old["state-years"], f"Test 1 sample size {y}")
+        report[y] = {"beta": r["beta"], "committed_beta": old["beta"],
+                     "se": r["se"], "committed_se": old["se (CRV1)"], "n": r["n"]}
+
+    return report
+
+
 def main():
     parser = argparse.ArgumentParser()
 
@@ -1286,8 +1643,12 @@ def main():
     validation = {
         "structural_checks": False,
         "accounting_checks": False,
+        "test1_reproduced": False,
+        "college_aggregates_reproduced": False,
+        "payer_decomposition_closed": False,
+        "census_reread_verified": False,
+        "horizon_endpoints_verified": False,
         "scoring_ready": False,
-        "registered_verdict_permitted": False,
     }
 
     write(out / "validation.json", validation)
@@ -1299,27 +1660,29 @@ def main():
         validation["accounting_checks"] = True
         validation["identity"] = identity
 
+        validation["test1_reproduction"] = reproduce_test1(root, d)
+        validation["test1_reproduced"] = True
+
         ref = load_reference(root)
 
-        d, coverage = college_reconciliation(
-            root, out, d, ref
-        )
+        d, coverage = college_reconciliation(root, out, d, ref)
+
+        validation["college_aggregates_reproduced"] = True
+        validation["payer_decomposition_closed"] = True
+
+        d, census = census_audit(ref, d, out)
+
+        coverage["census"] = census
+        validation["census_reread_verified"] = True
 
         write(out / "coverage.json", coverage)
 
-        validation["college_aggregate_reproduction"] = True
+        d = add_windows(d)
 
-        # These gates cannot be certified merely from aggregate closure.
+        validation["horizon_endpoints_verified"] = True
+        validation["scoring_ready"] = True
 
-        outstanding = [
-            "Independent reproduction of committed Test 1 regressions",
-            "Historical institution location/control sensitivity",
-            "Frozen mutually exclusive Census functional mapping",
-            "Payer pass-through audit",
-            "Independent review of missingness and stock coverage",
-        ]
-
-        validation["outstanding"] = outstanding
+        write(out / "validation.json", validation)
 
         d.to_csv(out / "state_years.csv", index=False)
 
@@ -1330,29 +1693,30 @@ def main():
                     "holdings_real", "debt_real",
                     "C1", "C2", "C3",
                     "C1strict", "C2strict", "Cstrict",
+                    "stock_complete", "stock_items_missing",
                 ],
             ),
             (
                 "payer_decomposition.csv",
                 [
-                    "D", "D1", "D2", "Dstate",
-                    "Dtotal", "bearing", "Dshare_change",
-                    "Dcontinuing", "unresolved_n",
+                    "D", "D1", "D2", "Dstate", "Dtotal",
+                    "Dcontinuing", "D_netlocal", "D_nopell",
+                    "Dagg", "D_hist", "bearing", "Dshare_change",
+                    "continuing_n", "entering_n", "exiting_n",
+                    "unresolved_n",
                 ],
             ),
             (
                 "expenditure_decomposition.csv",
-                ["other_expenditure_real", "E", "E1"],
+                ["other_expenditure_real", "E", "E1", "E_census_boundary"]
+                + ["E: " + k for k in list(FUNCTION_MAP) + ["other non-HE"]],
             ),
         ]:
             d[["state", "fy"] + columns].to_csv(
                 out / filename, index=False
             )
 
-        write(out / "validation.json", validation)
-
-        # Numerical estimates are provisional until all protocol
-        # validation gates are satisfied.
+        # ---- Primary family (protocol section 10)
 
         primary = {}
 
@@ -1370,14 +1734,44 @@ def main():
             for k, v in primary.items()
         })
 
+        c_share = census["share_of_scored_C_differences_touching_a_missing_stock_item"]
+
+        verdict = {}
+
         for route, result in primary.items():
             result["holm_p"] = adjusted[route]
 
-            result["provisional_directional_pass"] = (
-                result.get("status") == "estimated"
-                and adjusted[route] <= ALPHA
-                and result["beta"] * PRIMARY[route][1] > 0
-            )
+            if result.get("status") != "estimated":
+                verdict[route] = "unestimable (p = 1 in the family)"
+            elif route in ("C", "F") and c_share > C_MEASUREMENT_FAILURE_SHARE:
+                verdict[route] = (
+                    "measurement failure: missing Census stock items "
+                    f"touch {c_share:.1%} of scored differences "
+                    f"(threshold {C_MEASUREMENT_FAILURE_SHARE:.0%})"
+                )
+            elif adjusted[route] <= ALPHA and result["beta"] * PRIMARY[route][1] > 0:
+                verdict[route] = "pass: association in the predicted direction"
+            else:
+                verdict[route] = "no pass"
+
+            result["verdict"] = verdict[route]
+
+        passes = [r for r, v in verdict.items() if v.startswith("pass")]
+
+        registered_verdict = {
+            "routes": verdict,
+            "routes that pass": passes,
+            "overall": (
+                "at least one route passes" if passes
+                else "no route passes: inconclusive (no registered equivalence margin)"
+            ),
+            "reading (protocol section 11)": [
+                "A pass supports an association consistent with that route only.",
+                "D alone supports secondary expenditure growth, not system deterioration.",
+                "Multiple passes need not represent independent costs.",
+                "Opposite-direction estimates are reported, not claimed as significant.",
+            ],
+        }
 
         comparisons = []
 
@@ -1392,7 +1786,6 @@ def main():
                 compare_specifications(d, y, sign)
             )
 
-        # F companion, with controls at the start year.
         comparisons.append(
             fit(
                 d, "F5",
@@ -1429,6 +1822,15 @@ def main():
                 fit(d, y, ["U"], sign, f"diagnostic_{y}")
             )
 
+        functional = [
+            fit(d, "E: " + k, ["U"], -1, f"functional_{k}")
+            for k in list(FUNCTION_MAP) + ["other non-HE"]
+        ]
+
+        pd.DataFrame(functional).to_csv(
+            out / "functional_results.csv", index=False
+        )
+
         paired = [
             paired_difference(
                 d, y, ["U"], CONDITIONAL
@@ -1446,7 +1848,7 @@ def main():
 
         print("Estimating sensitivity models", flush=True)
 
-        sensitivities = sensitivity_analysis(d)
+        sensitivities = sensitivity_analysis(d) + amendment_sensitivities(d)
 
         pd.DataFrame(sensitivities).to_csv(
             out / "sensitivity_results.csv", index=False
@@ -1456,18 +1858,19 @@ def main():
             out / "diagnostic_results.csv", index=False
         )
 
-        pd.DataFrame(EXCLUSIONS).to_csv(
+        pd.DataFrame(EXCLUSIONS).drop_duplicates().to_csv(
             out / "exclusions.csv", index=False
         )
 
         results = {
             "test": "RICD Strain Test 2",
-            "status": "provisional estimates",
-            "registered_verdict": None,
+            "status": "registered (protocol with Amendment 1)",
+            "registered_verdict": registered_verdict,
             "primary": primary,
             "specification_comparisons": comparisons,
             "paired_support_pathway": paired,
             "diagnostics": diagnostics,
+            "functional_categories (exploratory)": functional,
             "identity": identity,
             "validation": validation,
             "limitations": [
@@ -1480,16 +1883,18 @@ def main():
                 "F2 balance-sheet coverage is incomplete.",
                 "Conduit debt can affect stock measures.",
                 "No consolidated sum across cost routes.",
+                "The real-time chronic class only grows, so Route D's change "
+                "partly reflects colleges joining it; read with the "
+                "continuing-college decomposition.",
+                "Estimates were seen during review of the provisional "
+                "implementation before Amendment 1 was registered "
+                "(recorded in the amendment).",
             ],
         }
 
         write(out / "results.json", results)
 
-        print(
-            "Provisional estimation complete. "
-            "Registered verdict remains gated.",
-            flush=True,
-        )
+        print(json.dumps(clean(registered_verdict), indent=1), flush=True)
 
     except (Exception, SystemExit) as exc:
         write(
