@@ -28,6 +28,9 @@ Writes data/strain_test_1/:
   state_years.csv   every measure for every state-year (DC included,
                     flagged; it is left out of the scored test)
   identity.csv      the section 5 decomposition, state by year
+  college_coverage.json  how many colleges were read and classified
+                    (state_years.csv, identity.csv and this file are written
+                    before estimation, so a stop there still leaves them)
   downloads.json    every source: URL, SHA-256, download time
   results.json      estimates, recession range, bootstrap settings and
                     seed, power, secondary readings and the verdict
@@ -461,8 +464,15 @@ def wild_cluster(X, y, groups, j, rng, draws=DRAWS):
 
 def design(rows: list[dict], ycol: str, sat: str, lag: int, controls: list[str], year_fe: bool,
            extra: list[str] | None = None):
-    keep = [r for r in rows if all(r.get(c) is not None and not (isinstance(r.get(c), float) and math.isnan(r[c]))
-                                   for c in [ycol, f"{sat} lag{lag}", *controls, *(extra or [])])]
+    need = [ycol, f"{sat} lag{lag}", *controls, *(extra or [])]
+
+    def ok(r, c):
+        return r.get(c) is not None and not (isinstance(r.get(c), float) and math.isnan(r[c]))
+    keep = [r for r in rows if all(ok(r, c) for c in need)]
+    if len(keep) < 2 * (len(need) + 1):
+        coverage = {c: sum(1 for r in rows if ok(r, c)) for c in need}
+        raise SystemExit(f"Too few state-years for the model on {ycol}: {len(keep)} of {len(rows)} have every column. "
+                         f"State-years with a value, by column: {coverage}. Nothing estimated.")
     states = sorted({r["state"] for r in keep})
     years = sorted({r["fy"] for r in keep})
     cols = [f"{sat} lag{lag}", *controls, *(extra or [])]
@@ -698,6 +708,29 @@ def main() -> None:
     tot = sum(r["identity"]["dLoad"] for r in pos)
     identity_shares = {p: sum(r["identity"][p] for r in pos) / tot for p in places} if tot > 0 else {}
 
+    # ---- write the state-year tables (before estimation, so a stop there still leaves them)
+    keys = ["state", "fy", "scored", "Sat_A", "Sat_A strict", "Sat$_A", "Sat_A (four-year)", "Sat_A (two-year)", "anchored (all)", "NT (all)",
+            "Out", "Load", "Load (full-record class)", "local payments", "local load", "federal payments", "federal load",
+            "state student grants, public colleges", "OSR", "OSRbar", "a_in", "E_oth", "W", "Gap", "Pin", "Pret", "Ret", "W_oth", "Out_nc",
+            "higher-ed aid removed", "colleges' debt", "colleges' holdings (approximate)", "margin (balance sheet)",
+            "margin (balance sheet, strict)", "D_load", "Carry", "D_chr", "Bear", "Bear^chr", "Bear strict reserves",
+            "Y_A", "Y_A balance sheet", "Y_B", "Sat_A lag1", "load share", "load share lag1", "out share", "unemployment", "population", "personal income", "spending check: IPEDS / Census higher-ed",
+            "T", "A", "U", "B", "D", "I89", "W01", "W31", "W61", "44T", "49U", "64V"]
+    keys = list(dict.fromkeys(keys)) + [k for k in rows[0] if k.startswith("Pret: ")] + ["flags"]
+    with open(OUT / "state_years.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(keys)
+        for r in sorted(rows, key=lambda r: (r["state"], r["fy"])):
+            w.writerow([("; ".join(r[k]) if k == "flags" else r.get(k, "")) for k in keys])
+    with open(OUT / "identity.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        cols_i = ["dLoad", *places, "residual"]
+        w.writerow(["state", "fy", *cols_i])
+        for r in sorted(rows, key=lambda r: (r["state"], r["fy"])):
+            if "identity" in r:
+                w.writerow([r["state"], r["fy"], *[r["identity"][c] for c in cols_i]])
+    (OUT / "college_coverage.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False, default=str), encoding="utf-8")
+
     scored = [r for r in rows if r["scored"] and r["fy"] >= 2010]
     rng = np.random.default_rng(SEED)
     results: dict = {}
@@ -776,27 +809,6 @@ def main() -> None:
         "flow and balance-sheet margin changes, correlation": corr([r.get("Y_A") for r in scored], [r.get("Y_A balance sheet") for r in scored]),
     }
 
-    # ---- write
-    keys = ["state", "fy", "scored", "Sat_A", "Sat_A strict", "Sat$_A", "Sat_A (four-year)", "Sat_A (two-year)", "anchored (all)", "NT (all)",
-            "Out", "Load", "Load (full-record class)", "local payments", "local load", "federal payments", "federal load",
-            "state student grants, public colleges", "OSR", "OSRbar", "a_in", "E_oth", "W", "Gap", "Pin", "Pret", "Ret", "W_oth", "Out_nc",
-            "higher-ed aid removed", "colleges' debt", "colleges' holdings (approximate)", "margin (balance sheet)",
-            "margin (balance sheet, strict)", "D_load", "Carry", "D_chr", "Bear", "Bear^chr", "Bear strict reserves",
-            "Y_A", "Y_A balance sheet", "Y_B", "unemployment", "population", "personal income", "spending check: IPEDS / Census higher-ed",
-            "T", "A", "U", "B", "D", "I89", "W01", "W31", "W61", "44T", "49U", "64V"]
-    keys = list(dict.fromkeys(keys)) + [k for k in rows[0] if k.startswith("Pret: ")] + ["flags"]
-    with open(OUT / "state_years.csv", "w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f)
-        w.writerow(keys)
-        for r in sorted(rows, key=lambda r: (r["state"], r["fy"])):
-            w.writerow([("; ".join(r[k]) if k == "flags" else r.get(k, "")) for k in keys])
-    with open(OUT / "identity.csv", "w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f)
-        cols_i = ["dLoad", *places, "residual"]
-        w.writerow(["state", "fy", *cols_i])
-        for r in sorted(rows, key=lambda r: (r["state"], r["fy"])):
-            if "identity" in r:
-                w.writerow([r["state"], r["fy"], *[r["identity"][c] for c in cols_i]])
     (OUT / "downloads.json").write_text(json.dumps({"files": DOWNLOADS, "IPEDS header files": hd_used,
                                                     "header files not served": hd_missing, "IPEDS tables": log},
                                                    indent=1, ensure_ascii=False), encoding="utf-8")
