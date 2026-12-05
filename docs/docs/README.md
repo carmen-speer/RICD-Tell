@@ -6,16 +6,27 @@ process record (see [`reports/`](../../reports/) and [`src/`](../../src/) for th
 
 ## Contents
 
-- [`RICD 18.0 Spine.docx`](<../RICD 18.0 Spine.docx>)
-  (also [`RICD 18.0 Spine.tex`](<../RICD 18.0 Spine.tex>)) and
-  [`RICD 18.0 Catalog.docx`](<../RICD 18.0 Catalog.docx>)
-  (also [`RICD 18.0 Catalog.tex`](<../RICD 18.0 Catalog.tex>)) —
+- [`RICD 18.1 Spine.docx`](<../RICD 18.1 Spine.docx>)
+  (also [`RICD 18.1 Spine.tex`](<../RICD 18.1 Spine.tex>)) and
+  [`RICD 18.1 Catalog.docx`](<../RICD 18.1 Catalog.docx>)
+  (also [`RICD 18.1 Catalog.tex`](<../RICD 18.1 Catalog.tex>)) —
   the full, domain-independent RICD theory, in two documents that share
   section numbers, each opening with How to Read RICD. The Spine holds the
   foundational axioms and the core theory; the Catalog of Mechanisms is a
   manual of edge cases and fixes, for diagnosing a tracker that does not
   work and for building highly specific trackers with few parameters.
-  Version 18.0, reviewed adversarially and frozen, adds the mathematics
+  Version 18.1, reviewed adversarially and frozen, formalizes what
+  tells apart things that used to look the same: overanchoring, the
+  strain that support with no endpoint passes upward to the anchors
+  behind the anchors and to the systems that pay into them (Spine
+  §10.3a, Catalog §10.5b.13e); source-based calibration, in which a
+  system scores an input by who sent it rather than by what it does
+  (Catalog §10.5b.17.5); corruption at scale, across the nested levels
+  of a grid (Catalog §8.12); entropy as a failure of identity (Catalog
+  §10.5b.20); containment as distinct from forcing; and every repair
+  from three rounds of adversarial review, with symbol collisions
+  renamed in the same build.
+  Version 18.0 added the mathematics
   of normalized decline seen from inside (a container observing its own
   slide as a moving observer turned inward) and from outside (the
   credibility decay of a container's distress signals with observers,
