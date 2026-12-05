@@ -1,0 +1,67 @@
+name: strain test 1 - run the test
+
+# Manual-only. Runs "src/strain_test_1.py": strain test 1
+# (protocols/strain_test_1_protocol.md, with Amendment 1). Public colleges
+# and their states, fiscal 2005-2024: does anchor saturation predict a
+# falling state margin (Route A) or a falling return to residents (Route B)
+# at equal chronic load and total support? Wild cluster bootstrap by state,
+# Holm across the two routes. Reads IPEDS through the frozen item-15
+# reader, the committed item 23k payer file, the Census state summary
+# files recorded by the field checks (SHA-256 checked), BEA SAINC1 and the
+# BLS unemployment series.
+# Commits data/strain_test_1/ (state_years.csv, identity.csv,
+# downloads.json, results.json). Expected run time: about 25 to 45 minutes.
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: strain-test-1
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11.18"
+
+      - name: Install dependencies (pinned)
+        run: |
+          pip install -r "requirements v2 lock.txt"
+          pip install xlrd==2.0.1 openpyxl==3.1.5
+
+      - name: Run strain test 1
+        run: |
+          cd src
+          python strain_test_1.py
+
+      - name: Commit the result
+        if: always()
+        run: |
+          git config user.name "ricd-tracker-bot"
+          git config user.email "actions@github.com"
+          git add data/strain_test_1/
+          if git diff --staged --quiet; then
+            echo "Nothing to commit."
+          else
+            git commit -m "strain test 1: results (registered, not blind)"
+            for attempt in 1 2 3 4 5; do
+              if git fetch origin main && git rebase origin/main && git push; then
+                exit 0
+              fi
+              echo "Push attempt $attempt failed; retrying."
+              sleep $((20 * attempt))
+            done
+            exit 1
+          fi
