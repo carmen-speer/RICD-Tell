@@ -183,7 +183,8 @@ def census() -> dict:
                 continue
             rows[st][ln[4:7]] += val * 1000.0      # thousands of dollars
         DOWNLOADS[url]["state-government records with no amount (nothing reported), by mark"] = dict(blank)
-        missing = [s for s in STATES if s not in rows]
+        missing = [s for s in SCORED if s not in rows]   # DC is outside the scored test; Census files it as a state government in some years only
+        DOWNLOADS[url]["District of Columbia filed as a state government"] = "DC" in rows
         if missing:
             raise SystemExit(f"Census fiscal {fy}: no state-government records for {missing}. Nothing recorded.")
         taxes = sum(v for s in rows for k, v in rows[s].items() if k.startswith("T"))
@@ -551,6 +552,8 @@ def main() -> None:
 
     rows = []
     for (s, k), r in sy.items():
+        if s not in acc[k]:
+            continue          # no Census state-government record (the District of Columbia in some years)
         a = acc[k][s]
         r["scored"] = s != "DC"
         for kk in ("T", "A", "U", "B", "D", "I89", "W01", "W31", "W61", "44T", "49U", "64V"):
@@ -606,7 +609,14 @@ def main() -> None:
         rows.append(r)
 
     by = {(r["state"], r["fy"]): r for r in rows}
+    incomplete = [s for s in STATES if any((s, k) not in by for k in range(FIRST_FY, LAST_FY + 1))]
+    if any(s in SCORED for s in incomplete):
+        raise SystemExit(f"Census state-government records missing for scored states {incomplete}. Nothing recorded.")
+    rows = [r for r in rows if r["state"] not in incomplete]     # the District of Columbia, where Census lacks some years
+    by = {(r["state"], r["fy"]): r for r in rows}
     for s in STATES:
+        if s in incomplete:
+            continue
         base = [by[(s, y)]["OSR real"] for y in BASE_YEARS]
         osrbar = sum(base) / len(base)
         dload = dchr = 0.0
@@ -733,7 +743,7 @@ def main() -> None:
         "correlation of saturation (lag 1) with the load share, scored sample": corr([r.get("Sat_A lag1") for r in scored], [r.get("load share") for r in scored]),
         "as written, partly mechanical: correlation of Bear with saturation": corr([r.get("Bear") for r in scored], [r.get("Sat_A") for r in scored]),
         "as written, partly mechanical: correlation of Ret with saturation": corr([r.get("Ret") for r in scored], [r.get("Sat_A") for r in scored]),
-        "identity: share of each year's rise in load landing in each place, pooled (all 51 units)": identity_shares,
+        "identity: share of each year's rise in load landing in each place, pooled (every unit with a full Census record)": identity_shares,
         "local governments' share of the change in chronic load, pooled": (
             sum(abs(r["local load"] - by[(r["state"], r["fy"] - 1)]["local load"]) for r in rows if r["fy"] > FIRST_FY)
             / max(sum(abs(r["local load"] - by[(r["state"], r["fy"] - 1)]["local load"]) + abs(r["Load"] - by[(r["state"], r["fy"] - 1)]["Load"])
@@ -744,6 +754,7 @@ def main() -> None:
         "spending check (IPEDS spending of colleges counted as part of state government / Census higher-education spending), median by year": {
             k: float(np.nanmedian([r["spending check: IPEDS / Census higher-ed"] for r in rows if r["fy"] == k])) for k in range(FIRST_FY, LAST_FY + 1)},
         "state-years with higher-education aid estimated from IPEDS": sum(1 for r in rows if r["flags"]),
+        "left out of the descriptive accounting (Census state-government record missing in some years)": incomplete,
         "flow and balance-sheet margin changes, correlation": corr([r.get("Y_A") for r in scored], [r.get("Y_A balance sheet") for r in scored]),
     }
 
