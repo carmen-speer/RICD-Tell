@@ -1,0 +1,67 @@
+name: strain test 1 - field check 2
+
+# Manual-only. Runs "src/strain_test_1_field_check_2.py" for strain test 1
+# (protocols/strain_test_1_protocol.md), after field check 1: the Census
+# individual unit files for fiscal 2012-2024 (formats and state-government
+# item codes) and the text labels of the Census summary tables, to see how
+# state debt is split. No amount is read.
+# Commits data/strain_test_1/field_check_2.json. Expected run time: about
+# 5 to 15 minutes.
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: strain-test-1
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11.18"
+
+      - name: Install dependencies (pinned)
+        run: |
+          pip install -r "requirements v2 lock.txt"
+          pip install openpyxl==3.1.5
+
+      - name: Check files and fields
+        run: |
+          cd src
+          python strain_test_1_field_check_2.py
+
+      - name: Commit the result
+        if: always()
+        run: |
+          git config user.name "ricd-tracker-bot"
+          git config user.email "actions@github.com"
+          if [ ! -f data/strain_test_1/field_check_2.json ]; then
+            echo "Nothing written."
+            exit 0
+          fi
+          git add data/strain_test_1/field_check_2.json
+          if git diff --staged --quiet; then
+            echo "Nothing to commit."
+          else
+            git commit -m "strain test 1: field check 2 (files, formats and labels only)"
+            for attempt in 1 2 3 4 5; do
+              if git fetch origin main && git rebase origin/main && git push; then
+                exit 0
+              fi
+              echo "Push attempt $attempt failed; retrying."
+              sleep $((20 * attempt))
+            done
+            exit 1
+          fi
