@@ -31,6 +31,8 @@ Writes data/strain_test_1/:
   downloads.json    every source: URL, SHA-256, download time
   results.json      estimates, recession range, bootstrap settings and
                     seed, power, secondary readings and the verdict
+  run_error.json    only if the run stops: the reason and traceback, so a
+                    stop can be read from the repository (removed on success)
 
 Usage (GitHub Actions only, via strain_test_1.yml):
     cd src
@@ -157,6 +159,7 @@ def census() -> dict:
         name = inner or next(n for n in z.namelist() if n.lower().endswith(".txt"))
         text = z.read(name).decode("latin-1")
         rows: dict = defaultdict(lambda: defaultdict(float))
+        blank = 0
         for ln in text.splitlines():
             ln = ln.rstrip("\r\n")
             if len(ln) < 20 or ln[2:3] != "2":
@@ -166,7 +169,14 @@ def census() -> dict:
                 continue
             if len(ln) >= 35 and ln[33:35].strip() not in (yy, ""):
                 raise SystemExit(f"{name}: survey year {ln[33:35]} in a fiscal {fy} file. Nothing recorded.")
-            rows[st][ln[4:7]] += float(ln[8:20]) * 1000.0      # thousands of dollars
+            amt = ln[8:20].strip()
+            if not amt:
+                # the 2005 and 2006 files carry a record for every item, state and level (404 x 52 x 3);
+                # an item with nothing reported has a blank amount, read as no amount
+                blank += 1
+                continue
+            rows[st][ln[4:7]] += float(amt) * 1000.0      # thousands of dollars
+        DOWNLOADS[url]["state-government records with a blank amount (nothing reported)"] = blank
         missing = [s for s in STATES if s not in rows]
         if missing:
             raise SystemExit(f"Census fiscal {fy}: no state-government records for {missing}. Nothing recorded.")
@@ -774,4 +784,17 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    err = OUT / "run_error.json"
+    try:
+        main()
+        if err.exists():
+            err.unlink()
+    except BaseException as exc:          # a stop is recorded in the repository, so it can be read without the run log
+        import traceback
+        OUT.mkdir(parents=True, exist_ok=True)
+        err.write_text(json.dumps({"written at (UTC)": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                                   "error": f"{type(exc).__name__}: {exc}",
+                                   "traceback": traceback.format_exc()[-4000:],
+                                   "downloads so far": DOWNLOADS}, indent=1, ensure_ascii=False, default=str),
+                       encoding="utf-8")
+        raise
