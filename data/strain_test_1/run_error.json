@@ -1,18 +1,29 @@
 {
- "written at (UTC)": "2026-12-05T18:30:20.217301+00:00",
- "error": "ValueError: could not convert string to float: '.'",
- "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/RICD-Tell/RICD-Tell/src/strain_test_1.py\", line 789, in <module>\n    main()\n  File \"/home/runner/work/RICD-Tell/RICD-Tell/src/strain_test_1.py\", line 489, in main\n    cen = census()\n          ^^^^^^^^\n  File \"/home/runner/work/RICD-Tell/RICD-Tell/src/strain_test_1.py\", line 178, in census\n    rows[st][ln[4:7]] += float(amt) * 1000.0      # thousands of dollars\n                         ^^^^^^^^^^\nValueError: could not convert string to float: '.'\n",
+ "written at (UTC)": "2026-12-05T18:58:30.234360+00:00",
+ "error": "SystemExit: Census fiscal 2007: no state-government records for ['DC']. Nothing recorded.",
+ "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/RICD-Tell/RICD-Tell/src/strain_test_1.py\", line 798, in <module>\n    main()\n  File \"/home/runner/work/RICD-Tell/RICD-Tell/src/strain_test_1.py\", line 498, in main\n    cen = census()\n          ^^^^^^^^\n  File \"/home/runner/work/RICD-Tell/RICD-Tell/src/strain_test_1.py\", line 188, in census\n    raise SystemExit(f\"Census fiscal {fy}: no state-government records for {missing}. Nothing recorded.\")\nSystemExit: Census fiscal 2007: no state-government records for ['DC']. Nothing recorded.\n",
  "downloads so far": {
   "https://www2.census.gov/programs-surveys/gov-finances/datasets/2005/public-use-datasets/05statetypepu.zip": {
    "sha256": "ec05c2576c005ce38116e74654f149a41d313f3f08b57d503e3f16a3c27e54d1",
    "bytes": 348630,
-   "downloaded (UTC)": "2026-12-05T18:30:19.959934+00:00",
-   "state-government records with a blank amount (nothing reported)": 12
+   "downloaded (UTC)": "2026-12-05T18:58:29.833950+00:00",
+   "state-government records with no amount (nothing reported), by mark": {
+    "blank": 12
+   }
   },
   "https://www2.census.gov/programs-surveys/gov-finances/datasets/2006/public-use-datasets/06statetypepu.zip": {
    "sha256": "77ad62a37a4266b5845c4766ba7d6aa4c6bacebe57da8cb3a4964e556033d7ad",
    "bytes": 338472,
-   "downloaded (UTC)": "2026-12-05T18:30:20.202720+00:00"
+   "downloaded (UTC)": "2026-12-05T18:58:30.014800+00:00",
+   "state-government records with no amount (nothing reported), by mark": {
+    ".": 12
+   }
+  },
+  "https://www2.census.gov/programs-surveys/gov-finances/datasets/2007/public-use-datasets/07statetypepu.zip": {
+   "sha256": "f9959dc4b5dab044a05ea6b0f730508216f00fff502f21124043686c27caa013",
+   "bytes": 2074061,
+   "downloaded (UTC)": "2026-12-05T18:58:30.211219+00:00",
+   "state-government records with no amount (nothing reported), by mark": {}
   }
  }
 }
