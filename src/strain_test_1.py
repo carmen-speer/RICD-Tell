@@ -142,6 +142,7 @@ def census() -> dict:
     fc1 = json.loads(FC1.read_text(encoding="utf-8"))["census, by fiscal year"]
     fc2 = json.loads(FC2.read_text(encoding="utf-8"))["individual unit files, by fiscal year"]
     out = {}
+    odd: dict = {}
     for fy in range(FIRST_FY, LAST_FY + 1):
         yy = f"{fy % 100:02d}"
         if fy <= 2011:
@@ -159,7 +160,7 @@ def census() -> dict:
         name = inner or next(n for n in z.namelist() if n.lower().endswith(".txt"))
         text = z.read(name).decode("latin-1")
         rows: dict = defaultdict(lambda: defaultdict(float))
-        blank = 0
+        blank: dict = defaultdict(int)
         for ln in text.splitlines():
             ln = ln.rstrip("\r\n")
             if len(ln) < 20 or ln[2:3] != "2":
@@ -170,13 +171,18 @@ def census() -> dict:
             if len(ln) >= 35 and ln[33:35].strip() not in (yy, ""):
                 raise SystemExit(f"{name}: survey year {ln[33:35]} in a fiscal {fy} file. Nothing recorded.")
             amt = ln[8:20].strip()
-            if not amt:
-                # the 2005 and 2006 files carry a record for every item, state and level (404 x 52 x 3);
-                # an item with nothing reported has a blank amount, read as no amount
-                blank += 1
+            if amt in ("", "."):
+                # some early files mark an item with nothing reported by a blank or a lone "." (a missing-value
+                # mark); either is read as no amount, and counted
+                blank[amt or "blank"] += 1
                 continue
-            rows[st][ln[4:7]] += float(amt) * 1000.0      # thousands of dollars
-        DOWNLOADS[url]["state-government records with a blank amount (nothing reported)"] = blank
+            try:
+                val = float(amt)
+            except ValueError:
+                odd.setdefault(fy, set()).add(amt)
+                continue
+            rows[st][ln[4:7]] += val * 1000.0      # thousands of dollars
+        DOWNLOADS[url]["state-government records with no amount (nothing reported), by mark"] = dict(blank)
         missing = [s for s in STATES if s not in rows]
         if missing:
             raise SystemExit(f"Census fiscal {fy}: no state-government records for {missing}. Nothing recorded.")
@@ -185,6 +191,9 @@ def census() -> dict:
             raise SystemExit(f"Census fiscal {fy}: state taxes total {taxes:.3g}; the unit assumption fails. Nothing recorded.")
         out[fy] = {s: dict(v) for s, v in rows.items()}
         print("Census", fy, flush=True)
+    if odd:   # every year is read first, so one run reports every unreadable mark at once
+        raise SystemExit("Census amounts that are neither numbers nor a no-amount mark, by fiscal year: "
+                         + json.dumps({k: sorted(v) for k, v in odd.items()}) + ". Nothing recorded.")
     return out
 
 
