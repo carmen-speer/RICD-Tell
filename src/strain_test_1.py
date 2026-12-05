@@ -73,6 +73,9 @@ _a = importlib.util.spec_from_file_location("ae", HERE / "anchor efficiency.py")
 ae = importlib.util.module_from_spec(_a)
 _a.loader.exec_module(ae)
 s1, oc, num = et.s1, et.oc, et.num
+# The shared header reader keeps only the columns its own items needed, and the state is not among them;
+# without it no college can be placed in a state. Add the state columns before any header file is read.
+oc.KEEP = tuple(dict.fromkeys(oc.KEEP + ("FIPS", "STABBR")))
 
 FIRST_FY, LAST_FY = 2005, 2024
 BASE_YEARS = range(2005, 2009)          # fixed denominator: fiscal 2005 to 2008 (section 4.3)
@@ -535,6 +538,9 @@ def main() -> None:
     fin = et.finance(log)
     ef = et.enrollment(log)
     cols, meta = colleges(hd, fin, ef)
+    if meta["public colleges in frame"] < 1000:
+        raise SystemExit(f"Only {meta['public colleges in frame']} public colleges placed in a state; the header files were misread. "
+                         "Nothing estimated.")
 
     # ---- state-years
     sy: dict = {}
