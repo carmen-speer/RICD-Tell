@@ -6,16 +6,28 @@ process record (see [`reports/`](../../reports/) and [`src/`](../../src/) for th
 
 ## Contents
 
-- [`RICD 18.1 Spine.docx`](<../RICD 18.1 Spine.docx>)
-  (also [`RICD 18.1 Spine.tex`](<../RICD 18.1 Spine.tex>)) and
-  [`RICD 18.1 Catalog.docx`](<../RICD 18.1 Catalog.docx>)
-  (also [`RICD 18.1 Catalog.tex`](<../RICD 18.1 Catalog.tex>)) —
+- [`RICD 18.2 Spine.docx`](<../RICD 18.2 Spine.docx>)
+  (also [`RICD 18.2 Spine.tex`](<../RICD 18.2 Spine.tex>)) and
+  [`RICD 18.2 Catalog.docx`](<../RICD 18.2 Catalog.docx>)
+  (also [`RICD 18.2 Catalog.tex`](<../RICD 18.2 Catalog.tex>)) —
   the full, domain-independent RICD theory, in two documents that share
   section numbers, each opening with How to Read RICD. The Spine holds the
   foundational axioms and the core theory; the Catalog of Mechanisms is a
   manual of edge cases and fixes, for diagnosing a tracker that does not
   work and for building highly specific trackers with few parameters.
-  Version 18.1, reviewed adversarially and frozen, formalizes what
+  Version 18.2, reviewed adversarially and frozen, adds a system that
+  moves compulsively and circles its target only in its official
+  account; factions that read only the official account and steer by it
+  whichever way they push; the cover-refinement loop, in which refining
+  an overstated official account presses the operation toward more
+  extraction, and why such a cover cannot be held indefinitely; reach
+  counted as freedom, and closure as the real limit; why forcing fixes
+  the forcer's error in place while influence lets a system correct it;
+  the choosing bonus; and the extraction horizon against an observer
+  whose baseline moves. Every quantity in both Type and Units Ledgers
+  carries its measurement class (observable, estimated, latent, derived
+  or specified), and every symbol collision the build found was renamed.
+  Version 18.1 formalized what
   tells apart things that used to look the same: overanchoring, the
   strain that support with no endpoint passes upward to the anchors
   behind the anchors and to the systems that pay into them (Spine
