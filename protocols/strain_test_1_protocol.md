@@ -121,3 +121,37 @@ All reported, none scored: the strict reset rule; the full-record (retrospective
 ## 10. Records
 
 Script: `src/strain_test_1.py`, importing `src/ending types.py` and the item 23k outputs unchanged. Outputs in `data/strain_test_1/`: `state_years.csv` (every measure for every state-year), `identity.csv` (the section 5 decomposition), `downloads.json` (every source's URL and download date) and `results.json` (the estimates, the recession range, the bootstrap settings and seed, the power figure, and the pass or fail verdict). This protocol is committed before the script is run.
+
+## Amendment 1 (December 5, 2026): after field checks 1 and 2, before any value is read
+
+Field check 1 ([`data/strain_test_1/field_check.json`](<../data/strain_test_1/field_check.json>)) and field check 2 ([`data/strain_test_1/field_check_2.json`](<../data/strain_test_1/field_check_2.json>)) read only which files exist and which item codes, field titles and table labels they hold; no amount was read. The IPEDS balance-sheet titles were read from the committed ending-types field check ([`data/ending types/field check.json`](<../data/ending types/field check.json>)). This amendment fixes the sources, codes and conventions they showed, and corrects one description. Nothing below was chosen after seeing a value.
+
+**A1.1 Correction: what "paid by state" contains.** Section 3 described the item 23k figure as appropriations, grants and contracts, and the state's student grants. The committed code (`src/grid_strain.py`) counts state appropriations plus the state's student grants; state grants and contracts are not in it, since item 15 counts them as the college's earned income. The same holds for "paid by local". The computation was always the committed one; only the description was wrong.
+
+**A1.2 The Census source.** Every fiscal year, 2005 to 2024, is read from the same Census file: the state-by-level-of-government summary file (`YYstatetypepu.txt`, 35-character records: state code in positions 1-2, level code in position 3, item code in positions 5-7, amount in positions 9-20), level 2 (state government). For 2005 to 2011 it is downloaded from the yearly public-use dataset pages; for 2012 to 2024 it is read from inside the yearly individual unit file zip, which carries it. URLs and SHA-256 are recorded. Item codes, from the Census Government Finance and Employment Classification Manual:
+
+- taxes: every T code; current charges: every A code; miscellaneous general revenue: every U code; higher-education charges: A16 and A18;
+- intergovernmental revenue from the federal government: every B code; from local governments: every D code;
+- general expenditure: E (current operations), F (construction) and G (other capital outlay) for every function except liquor stores (87) and utilities (91 to 94), plus every J code (assistance and subsidies), I89 (interest on general debt), and every M, Q and S code (intergovernmental expenditure, by recipient type and function); insurance-trust items (X, Y, Z codes) are left out;
+- higher-education institutional spending: E16, F16, G16, E18, F18 and G18; higher-education intergovernmental aid: M18, Q18 and S18 where present;
+- cash and security holdings other than insurance trusts: W01 (offsets to debt), W31 (bond funds), W61 (other);
+- debt outstanding at the end of the year: 44T (public debt for private purposes), 49U (other long-term debt) and 64V (short-term debt).
+
+**A1.3 The state's accounts.** As section 4.3, with the codes above. OSR = T + A + U − (A16 + A18). a^in = B. Other income E^oth = U + D. W = general expenditure − higher-education institutional spending − higher-education aid to local governments − the state's student grants to students at public colleges (from the item 23k file, so that no grant is counted both in Census education spending and in Out) + Out. Where M18, Q18 and S18 are all absent for a state-year in which the state pays public colleges that are not part of state government (A1.6), the IPEDS state payments to those colleges are used as the estimate of the aid, and the state-year is marked.
+
+**A1.4 The residents.** Pin = T + A − (A16 + A18). Pret = (W − Out − I89) · OSR / (OSR + a^in).
+
+**A1.5 No full-faith-and-credit split exists.** Census item codes split long-term debt by purpose (44T, 49U), and no published Census summary table checked (fiscal 2012, 2015, 2016, 2019) splits state debt into full faith and credit and nonguaranteed. S5's exclusion of self-supporting revenue bonds therefore cannot be applied. Debt is 44T + 49U + 64V: conduit debt (44T) is netted against the offsets Census books for it (W01), and the self-supporting revenue bonds of other enterprises (toll roads, utilities) stay in, a stated limitation of the data. Short-term debt is included because it is debt the state owes.
+
+**A1.6 Taking the colleges out of the balance sheet.** Census books the debt and holdings of colleges that are part of state government inside the state's. A public college is counted as part of state government in a year when its state support exceeds its local support in the item 23k file. For those colleges, long-term debt is F1A07 + F1A10 (IPEDS, every year 2005 to 2024), removed exactly; their cash and securities have no IPEDS line, and are approximated by total current assets plus other noncurrent assets (F1A01 + F1A04), which overstates them (receivables, inventories and prepaid items are included), labeled approximate. The rule is checked against the spending mismatch of section 4.3: for each state-year, those colleges' IPEDS spending set against Census higher-education institutional spending, the ratio reported.
+
+**A1.7 The margin: two readings, and which is scored.**
+
+- Balance-sheet reading: Δ_PNR,s(k) = (W01 + W31 + W61 − colleges' approximate holdings) + a^in_s,k − (44T + 49U + 64V − colleges' debt). Strict companion: W61 − colleges' approximate holdings + a^in_s,k − (49U + 64V − colleges' debt). Used for Bear, which is descriptive, labeled approximate.
+- Flow reading: ΔΔ^flow_PNR,s(k) = −Gap_s,k + (a^in_s,k − a^in_s,(k−1)), built from the state's own flows with the colleges already taken out exactly; it leaves out market gains and losses on the state's investments, which are not strain.
+
+The scored outcome of Route A (section 6.1) is the flow reading. The balance-sheet change is reported beside it with the same model, and the difference between the two is reported for each state-year. The section 5 identity uses the flow reading.
+
+**A1.8 Other sources.** Population and personal income: BEA's state table SAINC1 (line 2, population, Census estimates as republished by BEA; line 1, personal income), from the bulk file SAINC.zip. Unemployment: BLS Local Area Unemployment Statistics, series LAUST{state FIPS}0000000000003 (unemployment rate, not seasonally adjusted), through the public API (version 1), monthly.
+
+**A1.9 Fiscal calendars.** Each state's own fiscal year is used: July to June, except New York (April to March), Texas (September to August), and Alabama and Michigan (October to September). Monthly unemployment is averaged over the fiscal year's months; annual population and personal income are weighted by the months of each calendar year that fall inside the fiscal year.
