@@ -1,0 +1,65 @@
+name: strain test 1 - field check
+
+# Manual-only. Runs "src/strain_test_1_field_check.py" for strain test 1
+# (protocols/strain_test_1_protocol.md), after the protocol was committed:
+# which Census, BEA and BLS files exist and which fields and item codes
+# they hold. No amount, rate or dollar value is read.
+# Commits data/strain_test_1/field_check.json. Expected run time: about
+# 3 to 10 minutes.
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: strain-test-1
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11.18"
+
+      - name: Install dependencies (pinned)
+        run: |
+          pip install -r "requirements v2 lock.txt"
+
+      - name: Check files and fields
+        run: |
+          cd src
+          python strain_test_1_field_check.py
+
+      - name: Commit the result
+        if: always()
+        run: |
+          git config user.name "ricd-tracker-bot"
+          git config user.email "actions@github.com"
+          if [ ! -f data/strain_test_1/field_check.json ]; then
+            echo "Nothing written."
+            exit 0
+          fi
+          git add data/strain_test_1/field_check.json
+          if git diff --staged --quiet; then
+            echo "Nothing to commit."
+          else
+            git commit -m "strain test 1: field check (files and fields only)"
+            for attempt in 1 2 3 4 5; do
+              if git fetch origin main && git rebase origin/main && git push; then
+                exit 0
+              fi
+              echo "Push attempt $attempt failed; retrying."
+              sleep $((20 * attempt))
+            done
+            exit 1
+          fi
