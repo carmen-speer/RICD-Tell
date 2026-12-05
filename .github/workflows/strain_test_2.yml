@@ -1,37 +1,47 @@
+name: strain test 2 - run the test
 
-name: Strain Test 2
+# Manual-only. Runs "src/strain_test_2.py": strain test 2
+# (protocols/strain_test_2_protocol.md, with Amendment 1). Cost displacement
+# under indefinite anchoring, fiscal 2005-2024. Reads the committed Test 1
+# outputs, re-downloads the IPEDS and Census files through Test 1's own
+# readers (SHA-256 checked) to rebuild the college-level Route D outcome and
+# the Census coverage audit, and stops before scoring if any reproduction
+# gate fails. Same Python and locked packages as Test 1.
+# Commits data/strain_test_2/ and also keeps it as a run artifact.
+# Expected run time: about 15 to 30 minutes.
 
 on:
   workflow_dispatch:
 
+concurrency:
+  group: strain-test-2
+  cancel-in-progress: false
+
 permissions:
-  contents: read
+  contents: write
 
 jobs:
-  strain-test-2:
-    runs-on: ubuntu-latest
-    timeout-minutes: 120
-
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
         with:
-          python-version: '3.11'
+          ref: main
+          fetch-depth: 0
 
-      - name: Install dependencies
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11.18"
+
+      - name: Install dependencies (pinned)
         run: |
-          python -m pip install --upgrade pip
-          pip install numpy pandas scipy requests openpyxl statsmodels scikit-learn
+          pip install -r "requirements v2 lock.txt"
+          pip install xlrd==2.0.1 openpyxl==3.1.5
 
-      - name: Check Python syntax
-        run: python -m py_compile src/strain_test_2.py
-
-      - name: Run Strain Test 2
+      - name: Run strain test 2
         env:
-          PYTHONUNBUFFERED: '1'
+          PYTHONUNBUFFERED: "1"
         run: python src/strain_test_2.py
 
       - name: Upload results and diagnostics
@@ -41,4 +51,24 @@ jobs:
           name: strain-test-2-results
           path: data/strain_test_2/
           if-no-files-found: warn
-          retention-days: 30
+          retention-days: 90
+
+      - name: Commit the result
+        if: always()
+        run: |
+          git config user.name "ricd-tracker-bot"
+          git config user.email "actions@github.com"
+          git add data/strain_test_2/
+          if git diff --staged --quiet; then
+            echo "Nothing to commit."
+          else
+            git commit -m "strain test 2: results (registered with Amendment 1, not blind)"
+            for attempt in 1 2 3 4 5; do
+              if git fetch origin main && git rebase origin/main && git push; then
+                exit 0
+              fi
+              echo "Push attempt $attempt failed; retrying."
+              sleep $((20 * attempt))
+            done
+            exit 1
+          fi
