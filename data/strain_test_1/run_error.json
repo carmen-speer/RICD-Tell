@@ -1,29 +1,104 @@
 {
- "written at (UTC)": "2026-12-05T18:58:30.234360+00:00",
- "error": "SystemExit: Census fiscal 2007: no state-government records for ['DC']. Nothing recorded.",
- "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/RICD-Tell/RICD-Tell/src/strain_test_1.py\", line 798, in <module>\n    main()\n  File \"/home/runner/work/RICD-Tell/RICD-Tell/src/strain_test_1.py\", line 498, in main\n    cen = census()\n          ^^^^^^^^\n  File \"/home/runner/work/RICD-Tell/RICD-Tell/src/strain_test_1.py\", line 188, in census\n    raise SystemExit(f\"Census fiscal {fy}: no state-government records for {missing}. Nothing recorded.\")\nSystemExit: Census fiscal 2007: no state-government records for ['DC']. Nothing recorded.\n",
+ "written at (UTC)": "2026-12-05T19:13:53.244699+00:00",
+ "error": "SystemExit: Census fiscal 2017: no state-government records for ['AZ', 'CT', 'GA', 'IL', 'TN']. Nothing recorded.",
+ "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/RICD-Tell/RICD-Tell/src/strain_test_1.py\", line 809, in <module>\n    main()\n  File \"/home/runner/work/RICD-Tell/RICD-Tell/src/strain_test_1.py\", line 499, in main\n    cen = census()\n          ^^^^^^^^\n  File \"/home/runner/work/RICD-Tell/RICD-Tell/src/strain_test_1.py\", line 189, in census\n    raise SystemExit(f\"Census fiscal {fy}: no state-government records for {missing}. Nothing recorded.\")\nSystemExit: Census fiscal 2017: no state-government records for ['AZ', 'CT', 'GA', 'IL', 'TN']. Nothing recorded.\n",
  "downloads so far": {
   "https://www2.census.gov/programs-surveys/gov-finances/datasets/2005/public-use-datasets/05statetypepu.zip": {
    "sha256": "ec05c2576c005ce38116e74654f149a41d313f3f08b57d503e3f16a3c27e54d1",
    "bytes": 348630,
-   "downloaded (UTC)": "2026-12-05T18:58:29.833950+00:00",
+   "downloaded (UTC)": "2026-12-05T19:13:50.772801+00:00",
    "state-government records with no amount (nothing reported), by mark": {
     "blank": 12
-   }
+   },
+   "District of Columbia filed as a state government": true
   },
   "https://www2.census.gov/programs-surveys/gov-finances/datasets/2006/public-use-datasets/06statetypepu.zip": {
    "sha256": "77ad62a37a4266b5845c4766ba7d6aa4c6bacebe57da8cb3a4964e556033d7ad",
    "bytes": 338472,
-   "downloaded (UTC)": "2026-12-05T18:58:30.014800+00:00",
+   "downloaded (UTC)": "2026-12-05T19:13:50.918881+00:00",
    "state-government records with no amount (nothing reported), by mark": {
     ".": 12
-   }
+   },
+   "District of Columbia filed as a state government": true
   },
   "https://www2.census.gov/programs-surveys/gov-finances/datasets/2007/public-use-datasets/07statetypepu.zip": {
    "sha256": "f9959dc4b5dab044a05ea6b0f730508216f00fff502f21124043686c27caa013",
    "bytes": 2074061,
-   "downloaded (UTC)": "2026-12-05T18:58:30.211219+00:00",
-   "state-government records with no amount (nothing reported), by mark": {}
+   "downloaded (UTC)": "2026-12-05T19:13:51.162126+00:00",
+   "state-government records with no amount (nothing reported), by mark": {},
+   "District of Columbia filed as a state government": false
+  },
+  "https://www2.census.gov/programs-surveys/gov-finances/datasets/2008/public-use-datasets/08statetypepu.zip": {
+   "sha256": "729a595604f49c9dc4fa784c8fcf79181f691bb1a78fc8da7ac8507d83264099",
+   "bytes": 952890,
+   "downloaded (UTC)": "2026-12-05T19:13:51.399206+00:00",
+   "state-government records with no amount (nothing reported), by mark": {
+    ".": 12
+   },
+   "District of Columbia filed as a state government": true
+  },
+  "https://www2.census.gov/programs-surveys/gov-finances/datasets/2009/public-use-datasets/09statetypepu.zip": {
+   "sha256": "6c7b2327da3f64f17d715c22c2d5c3e92e1c45577ce6c14f3212cb66b81c136b",
+   "bytes": 976689,
+   "downloaded (UTC)": "2026-12-05T19:13:51.504084+00:00",
+   "state-government records with no amount (nothing reported), by mark": {},
+   "District of Columbia filed as a state government": false
+  },
+  "https://www2.census.gov/programs-surveys/gov-finances/datasets/2010/public-use-datasets/10statetypepu.zip": {
+   "sha256": "aefbcd3b5dee0946d57b5fb6a608dd914589759015f4ba09c3c8281a186806fc",
+   "bytes": 973886,
+   "downloaded (UTC)": "2026-12-05T19:13:51.568138+00:00",
+   "state-government records with no amount (nothing reported), by mark": {},
+   "District of Columbia filed as a state government": false
+  },
+  "https://www2.census.gov/programs-surveys/gov-finances/datasets/2011/public-use-datasets/11statetypepu.zip": {
+   "sha256": "2e7dd194061ceb34417042a7123a530ff1787e9c4e79b96fd1e10f5e60ef9e27",
+   "bytes": 973342,
+   "downloaded (UTC)": "2026-12-05T19:13:51.824061+00:00",
+   "state-government records with no amount (nothing reported), by mark": {},
+   "District of Columbia filed as a state government": false
+  },
+  "https://www2.census.gov/programs-surveys/gov-finances/tables/2012/summary-tables/2012_Individual_Unit_file.zip": {
+   "sha256": "9ce1a4cbdeda2c57e9bd1f65f0b7ac006561f6eb6d43c5a4f7f6ed2894865c3c",
+   "bytes": 10811317,
+   "downloaded (UTC)": "2026-12-05T19:13:52.338694+00:00",
+   "state-government records with no amount (nothing reported), by mark": {},
+   "District of Columbia filed as a state government": false
+  },
+  "https://www2.census.gov/programs-surveys/gov-finances/tables/2013/summary-tables/2013_Individual_Unit_file.zip": {
+   "sha256": "f6536def09200d91a7123106fdf2a938498ba02cb4d68297e1cec7d7853a4a14",
+   "bytes": 5025869,
+   "downloaded (UTC)": "2026-12-05T19:13:52.619700+00:00",
+   "state-government records with no amount (nothing reported), by mark": {},
+   "District of Columbia filed as a state government": false
+  },
+  "https://www2.census.gov/programs-surveys/gov-finances/datasets/2014/public-use-datasets/2014-individual-unit-file.zip": {
+   "sha256": "74991398a17ccccd85cff321094cfe9a8f42b686958278b517533209b83ebf4d",
+   "bytes": 4999166,
+   "downloaded (UTC)": "2026-12-05T19:13:52.754721+00:00",
+   "state-government records with no amount (nothing reported), by mark": {},
+   "District of Columbia filed as a state government": false
+  },
+  "https://www2.census.gov/programs-surveys/gov-finances/datasets/2015/public-use-datasets/2015-individual-unit-file.zip": {
+   "sha256": "be7253df169fee8c007011fcddbdba9ff3d8aeee45a25c64f7f75ca306771810",
+   "bytes": 5004236,
+   "downloaded (UTC)": "2026-12-05T19:13:52.956728+00:00",
+   "state-government records with no amount (nothing reported), by mark": {},
+   "District of Columbia filed as a state government": false
+  },
+  "https://www2.census.gov/programs-surveys/gov-finances/datasets/2016/public-use-datasets/2016_Individual_Unit_file.zip": {
+   "sha256": "0294d917a40486864e5e5023389fc013794024fc517fffe4ead56f435a4de0bb",
+   "bytes": 4982736,
+   "downloaded (UTC)": "2026-12-05T19:13:53.081645+00:00",
+   "state-government records with no amount (nothing reported), by mark": {},
+   "District of Columbia filed as a state government": false
+  },
+  "https://www2.census.gov/programs-surveys/gov-finances/tables/2017/2017_Individual_Unit_File.zip": {
+   "sha256": "5466020129763fdbac2e6106c387e7bc2a78213e05d9ea326157708a1ff159f6",
+   "bytes": 11513949,
+   "downloaded (UTC)": "2026-12-05T19:13:53.227784+00:00",
+   "state-government records with no amount (nothing reported), by mark": {},
+   "District of Columbia filed as a state government": true
   }
  }
 }
