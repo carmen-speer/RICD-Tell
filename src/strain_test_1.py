@@ -143,6 +143,7 @@ def census() -> dict:
     fc2 = json.loads(FC2.read_text(encoding="utf-8"))["individual unit files, by fiscal year"]
     out = {}
     odd: dict = {}
+    problems: dict = {}
     for fy in range(FIRST_FY, LAST_FY + 1):
         yy = f"{fy % 100:02d}"
         if fy <= 2011:
@@ -159,17 +160,18 @@ def census() -> dict:
         z = zipfile.ZipFile(io.BytesIO(body))
         name = inner or next(n for n in z.namelist() if n.lower().endswith(".txt"))
         text = z.read(name).decode("latin-1")
-        rows: dict = defaultdict(lambda: defaultdict(float))
+        raw: dict = defaultdict(lambda: defaultdict(float))
         blank: dict = defaultdict(int)
         for ln in text.splitlines():
             ln = ln.rstrip("\r\n")
             if len(ln) < 20 or ln[2:3] != "2":
                 continue
-            st = BY_CENSUS.get(ln[0:2])
-            if st is None:
+            code = ln[0:2]
+            if code == "00":
                 continue
             if len(ln) >= 35 and ln[33:35].strip() not in (yy, ""):
-                raise SystemExit(f"{name}: survey year {ln[33:35]} in a fiscal {fy} file. Nothing recorded.")
+                problems.setdefault(fy, []).append(f"{name}: survey year {ln[33:35]} in a fiscal {fy} file")
+                break
             amt = ln[8:20].strip()
             if amt in ("", "."):
                 # some early files mark an item with nothing reported by a blank or a lone "." (a missing-value
@@ -181,20 +183,36 @@ def census() -> dict:
             except ValueError:
                 odd.setdefault(fy, set()).add(amt)
                 continue
-            rows[st][ln[4:7]] += val * 1000.0      # thousands of dollars
+            raw[code][ln[4:7]] += val * 1000.0      # thousands of dollars
         DOWNLOADS[url]["state-government records with no amount (nothing reported), by mark"] = dict(blank)
+        # state codes: most files use the Census alphabetical codes (01-51, DC = 09); some use FIPS codes
+        # (01-56, with 03, 07, 14, 43 and 52 unused). A code above 51 can only be FIPS; Census codes 03 and 43
+        # can only be Census. A file showing neither signature stops the run.
+        codes = set(raw)
+        if codes & {"53", "54", "55", "56"} and not codes & {"03", "07", "14", "43"}:
+            scheme, table = "FIPS", BY_FIPS
+        elif codes & {"03", "43"} and not codes & {"52", "53", "54", "55", "56"}:
+            scheme, table = "Census", BY_CENSUS
+        else:
+            problems.setdefault(fy, []).append(f"state codes fit neither scheme: {sorted(codes)}")
+            continue
+        DOWNLOADS[url]["state-code scheme"] = scheme
+        rows = {table[c]: v for c, v in raw.items() if c in table}
         missing = [s for s in SCORED if s not in rows]   # DC is outside the scored test; Census files it as a state government in some years only
         DOWNLOADS[url]["District of Columbia filed as a state government"] = "DC" in rows
         if missing:
-            raise SystemExit(f"Census fiscal {fy}: no state-government records for {missing}. Nothing recorded.")
+            problems.setdefault(fy, []).append(f"no state-government records for {missing}")
+            continue
         taxes = sum(v for s in rows for k, v in rows[s].items() if k.startswith("T"))
         if not 2e11 < taxes < 5e12:      # unit check on the national total, fiscal 2005 to 2024
-            raise SystemExit(f"Census fiscal {fy}: state taxes total {taxes:.3g}; the unit assumption fails. Nothing recorded.")
+            problems.setdefault(fy, []).append(f"state taxes total {taxes:.3g}; the unit assumption fails")
+            continue
         out[fy] = {s: dict(v) for s, v in rows.items()}
         print("Census", fy, flush=True)
-    if odd:   # every year is read first, so one run reports every unreadable mark at once
-        raise SystemExit("Census amounts that are neither numbers nor a no-amount mark, by fiscal year: "
-                         + json.dumps({k: sorted(v) for k, v in odd.items()}) + ". Nothing recorded.")
+    if odd or problems:   # every year is read first, so one run reports every problem at once
+        raise SystemExit("Census files could not be read as planned. Unreadable amounts, by fiscal year: "
+                         + json.dumps({k: sorted(v) for k, v in odd.items()})
+                         + "; other problems, by fiscal year: " + json.dumps(problems) + ". Nothing recorded.")
     return out
 
 
