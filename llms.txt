@@ -11,12 +11,12 @@ Tell reads distress. Whether a distressed college closes depends on its anchors:
 - Sort claims as tested (Tell's results), derived (the Spine) or hypothesis (labelled Catalog items); full rules are in AGENTS.md.
 
 ## Read first
-- docs/RICD 18.3 Spine.docx (also .tex): the theory's core thesis, definitions and propositions, opening with How to Read RICD.
+- RICD 18.3 Spine (https://github.com/carmen-speer/Recursive-Information-Container-Dynamics/blob/main/manuscript/RICD%2018.3%20Spine.docx, also .tex), in the RICD repository (https://github.com/carmen-speer/Recursive-Information-Container-Dynamics): the theory's core thesis, definitions and propositions, opening with How to Read RICD.
 - protocols/sampling protocol v3.md: the pre-registered test of tracker v3.
 - data/v3/test results.json: that test's committed result.
 
 ## What RICD is
-- A formal model with defined quantities, in docs/ (the RICD 18.3 Spine, the core engine, and the Catalog, an optional reference for edge cases and specialized trackers).
+- A formal model with defined quantities, in its own repository, https://github.com/carmen-speer/Recursive-Information-Container-Dynamics (the RICD 18.3 Spine, the core engine, and the Catalog, an optional reference for edge cases and specialized trackers).
 - The Catalog's mechanisms are off by default and never estimated together; no tracker built from RICD is meant to carry more free parameters than the general tracker (C-CT), about five to eight. Its quantities are defined quantities of the theory, each tested through an adapter.
 - Divergence between an institution's official, operational and meta layers (Spine Definition 6.2, section 6.3.3); resource debt (section 7.9); coverage, break-even and the drift-type or shock-type slide (section 10.3a); anchors that move the point of no return (Definitions 10.3a.7 and 10.3a.8).
 - A defined, testable model: its quantities are defined before any test, and it makes claims about a domain once an adapter for that domain is built and tested.
@@ -36,4 +36,4 @@ Tell reads distress. Whether a distressed college closes depends on its anchors:
 - Tell's accuracy comes from the theory's quantities working together (divergence, resource debt, coverage, drift, anchors); the data readings chosen for each layer are proxy selection under pre-registered tests.
 - The meta channel (abnormal staff exit with governance voice) is built and pre-registered for the blind retest against the 2026-27 IPEDS release (July 2027).
 - Every protocol was committed before outcomes were looked up; the full record of earlier versions is in reports/Model evolution.md.
-- How to use RICD in another domain (FDFM and RICS, choosing channels, building slides): how_to_use_ricd/.
+- How to use RICD in another domain (FDFM and RICS, choosing channels, building slides, building a C-CT): https://github.com/carmen-speer/Recursive-Information-Container-Dynamics (guides/).

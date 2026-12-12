@@ -2,30 +2,11 @@
 
 This folder holds the narrative, findings, and process record of how the
 higher-education collapse tracker was actually built — the account of what
-was done, not just the code that does it — and the guide to building a
-tracker in a new domain.
+was done, not just the code that does it. The guide to building a
+tracker in a new domain is in the [RICD repository](https://github.com/carmen-speer/Recursive-Information-Container-Dynamics).
 
 ## Contents
 
-- [`Building a C-CT Tracker in Your Domain.pdf`](<Building a C-CT Tracker in Your Domain.pdf>) —
-  the step-by-step guide to building a collapse-causal tracker in a new
-  domain, from choosing the domain to a final checklist, written from what
-  the higher-education tracker taught. It replaces the earlier adapter
-  manual, and its first rules are the two the tracker learned hardest:
-  choose the channels on development data before anything is scored, and
-  list every way the training sample differs from the population it will
-  be used on, starting with the base rate.
-- [`Collapse-Causal Tracker (C-CT) Description Document.pdf`](<Collapse-Causal Tracker (C-CT) Description Document.pdf>) —
-  a description document, distinct from the reports below: what a
-  collapse-causal tracker is as a category of thing, the RICD math it draws
-  on (Feedback Divergence Field Mechanics, resource dynamics, permeability
-  and regime classification, collapse onset), and how the one built so far
-  (the higher-ed tracker) generalizes to the domains planned next. Also
-  distinguishes C-CT from the collapse-causal *agent* tracker (C-CAT) —
-  C-CT measures the aggregate effect a cause leaves behind without needing
-  to know what produced it; C-CAT, seeded in
-  [`future-projects/`](<../future-projects/Collapse-Causal Agent Tracker (C-CAT) Seed Note.pdf>),
-  is the planned tracker that goes looking for the specific agent that did.
 - [`Anchor and voice results (exploratory).pdf`](<Anchor and voice results (exploratory).pdf>) —
   the write-up of item 15b, how anchors and aligned voice shape the end of
   a collapse: none of the closed colleges whose anchoring could be measured
