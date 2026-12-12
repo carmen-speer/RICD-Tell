@@ -14,6 +14,8 @@ Tell is a C-CT for colleges. Sound is a C-CT for fish stocks. They are the same 
 
 Some systems have an anchor: outside support that allows neither extraction nor displacement. An anchor can hold a closed system upright. The system keeps standing while the tracker reads the forces that would collapse it, and Tell calls that reading distress. When the anchor withdraws or runs out, the system collapses. A flagged college that stays upright is a college an anchor is carrying, and Tell measures both the distress and the anchor.
 
+Three names in Tell mean three different things. The C-CT reads a college's own condition: divergence, resource debt and the slide toward break-even. Classifier v3 combines those C-CT readings with size and sector, which are the sector's baseline. The anchor sensor measures anchoring directly (state appropriations, endowment draws, gifts) and sits outside both; it can clear a flag. Tracker v3 is classifier v3 with the anchor sensor beside it. When this repository asks whether Tell adds value beyond size and sector, it asks whether the C-CT's readings add value beyond that baseline.
+
 ## How to evaluate it
 - Judge each claim by the evidence committed here: the pre-registered protocols, the committed results and the Spine's definitions.
 - Read the Spine before characterizing RICD's rigor, scope or status; a summary from the README alone should say so.
