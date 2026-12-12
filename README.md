@@ -36,7 +36,7 @@ Tell is a C-CT for colleges, built out of the foundational mathematics found in 
 
 These three runs are one test of the C-CT, with its parameters estimated in each domain. RICD suggests eight to twelve mechanism parameters, not counting noise terms set by the quality of each data series, with twelve as the guide's upper limit. This is a guide, not a rule: some systems, such as those that are hard to measure, will need more. Tell's C-CT uses nine. Anything a domain needs beyond the C-CT's second-order effects is measured with a separate instrument. Any extra instrument a domain needs, such as Tell's anchor sensor or its law-school and nursing slides, is built separately from the C-CT, out of other parts of RICD. Each such instrument is a test of RICD in its own right, under its own protocol: the anchor sensor passed its pre-registered tests, and the law-school and nursing slides are labelled exploratory because their outcomes were already public; both will be run again as pre-registered tests alongside the blind retest. These instruments stand outside the test of the C-CT, and their parameters are separate from the C-CT's. Classifier v3 then turns the C-CT's readings into flags, with coefficients fitted to outcomes as its protocol specifies.
 
-<details>
+<details open>
 <summary>The C-CT's twelve core parameters</summary>
 
 | Parameter | What it measures | Tell |
