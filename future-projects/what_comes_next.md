@@ -1,6 +1,6 @@
 # What comes next
 
-The near-term plan for RICD and Tell, from now through the blind retest in 2027. Work further out is in [long-term projects](long_term_projects.md). Nothing below claims a result: every test is fixed in a protocol before its outcomes are looked up, and the hypotheses are stated before any data is opened.
+The near-term plan for Tell, from now through the blind retest in 2027. Every test below is fixed in a protocol before its outcomes are looked up, with its hypotheses stated before any data is opened. RICD's wider plan is in the [RICD repository's future projects](https://github.com/carmen-speer/Recursive-Information-Container-Dynamics/blob/main/future_projects/README.md).
 
 ## RICD and Tell
 
@@ -13,17 +13,9 @@ The near-term plan for RICD and Tell, from now through the blind retest in 2027.
 - **Summer 2027: the pharmacy test.** Flags from the class of 2022 onward, from NABP's committed reports, committed before the 2026 completions are released and judged by them.
 - **Summer 2027: the HD2026 blind retest.** Every institution scored with tracker v3 and its pre-registered meta channel, with the scores, flags, predicted kinds of endings and the prospective tests committed before the 2026–27 institutional header file is released (expected around late July 2027). Closures first appearing in that file then judge the committed flags. The registrations are listed in the [README](../README.md).
 
-## New domains
+## The domain-independence test
 
-Each tracker gets its own named repository, as Tell has, and is written up as a comparison with Tell. The point is to test whether the theory holds where anchoring is weaker than in higher education.
-
-- **Fisheries (first).** The first non-human domain, read from RAM Legacy stock assessments.
-- **Nonprofits (second).** A tracker reading federal tax filings (IRS Form 990) across subsectors that run from heavily to thinly anchored; a hospital tracker takes its place if nonprofits prove too hard to measure.
-
-## Normalized drift
-
-- **The northern cod and Sweet Briar.** The collapse of the northern cod set against Sweet Briar College's rescue: the same slow, normalized drift toward collapse, one halted by an anchor and one not, read with RICD's mathematics of normalized decline.
-- **World3.** The World3 model read as RICD containers, to test whether civilizational decline across sectors follows the same normalized drift; then candidate anchors identified and modeled, to see whether the decline is reversible with anchoring.
+Tell is the first of three tests of RICD's general tracker in unlike domains: [Sound](https://github.com/carmen-speer/RICD-Sound), on marine fish stocks, is in construction, and Trust, on nonprofit organizations across subsectors from heavily to thinly anchored, is the third. The agent tracker follows once all three pass, and RICD-World3 puts their findings to use. The full plan is in the [RICD repository's future projects](https://github.com/carmen-speer/Recursive-Information-Container-Dynamics/blob/main/future_projects/README.md).
 
 ## The overanchoring tests
 
