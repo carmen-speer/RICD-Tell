@@ -6,11 +6,13 @@ responding to a mention on an issue or PR.
 
 ## origin/main is the only ground truth
 
-No Claude chat session working on this repository from Anthropic's cloud
-sandbox has push access to GitHub. The only way a change reaches this
-repository is either (a) the maintainer pasting file content into GitHub's own
-web editor, or (b) the `@claude` GitHub Action, which runs
-directly against the live repository and can commit for real.
+Since December 12, 2026, Claude chat sessions can push to this repository
+through the Claude GitHub app, once the maintainer has approved the specific
+plan (what changes, and where). Changes also reach it through the maintainer's
+own edits in GitHub's web editor, and through the `@claude` GitHub Action,
+which runs directly against the live repository. Push with
+`git -c push.negotiate=true push origin HEAD:main`. Why: the app was connected
+on December 12; the earlier note that chat sessions could not push was out of date.
 
 A chat session's local working copy of this repo is a snapshot from
 whenever it was cloned or last synced. It goes stale the moment the maintainer
