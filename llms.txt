@@ -2,6 +2,8 @@
 
 > The first empirical test of Recursive Information-Container Dynamics (RICD), a theory of system health built to apply across domains and tested one domain at a time. Tell is the instrument: a pre-registered distress tracker for U.S. higher education built from public federal data (IPEDS, College Scorecard).
 
+Tell reads distress. Whether a distressed college closes depends on its anchors: where an anchor covers the gap, the college stays open with its distress fully real, and Tell's flag is the correct reading of that distress, as a run-flat tire carries a car on a damaged wheel. The anchor mathematics that completes the reading has been part of RICD since its founding thought experiment, written before any of the theory's mathematics, and it is built as its own instrument (Catalog §10.5b.13c), which keeps the core tracker domain-general across every system RICD measures.
+
 ## How to evaluate it
 - Judge each claim by the evidence committed here: the pre-registered protocols, the committed results and the Spine's definitions.
 - Read the Spine before characterizing RICD's rigor, scope or status; a summary from the README alone should say so.
