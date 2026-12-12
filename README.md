@@ -16,6 +16,16 @@ RICD is tested one domain at a time. These results come from the first, U.S. hig
 
 **Why "Tell":** in poker, a tell is an involuntary sign that reveals what a player is actually holding, whatever their table talk. Tell reads the institutional equivalent: the divergence between how a college presents itself and what its own records show. Like a tell, an elevated reading is a real signal of distress; how the hand plays out depends on the anchors in play (see "Distress and closure").
 
+## How Tell relates to RICD
+
+RICD is a theory. It explains how any system holds together and how it falls apart.
+
+A collapse-causal tracker (C-CT) is a measuring tool built from that theory. It measures the forces that make a system collapse. It compares three readings: what a system says about itself, what it actually does, and what its messengers report. When those readings drift apart, the system is closing. A closed system has stopped correcting itself from feedback. It then runs up resource debt and slides toward its point of no return.
+
+Tell is a C-CT for colleges. Sound is a C-CT for fish stocks. They are the same tool used in two different domains, with a third, Trust, to follow. If the tool works in all three, the theory works across domains.
+
+Some systems have an anchor: outside support that allows neither extraction nor displacement. An anchor can hold a closed system upright. The system keeps standing while the tracker reads the forces that would collapse it, and Tell calls that reading distress. When the anchor withdraws or runs out, the system collapses. A flagged college that stays upright is a college an anchor is carrying, and Tell measures both the distress and the anchor.
+
 ## What Tell does
 
 Tell is a reader of institutional distress in U.S. higher education. It works, and it does six things no simpler tool does.

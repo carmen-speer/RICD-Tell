@@ -4,6 +4,16 @@
 
 Tell reads distress. Whether a distressed college closes depends on its anchors: where an anchor covers the gap, the college stays open with its distress fully real, and Tell's flag is the correct reading of that distress, as a run-flat tire carries a car on a damaged wheel. The anchor mathematics that completes the reading has been part of RICD since its founding thought experiment, written before any of the theory's mathematics, and it is built as its own instrument (Catalog §10.5b.13c), which keeps the core tracker domain-general across every system RICD measures.
 
+## How Tell relates to RICD
+
+RICD is a theory. It explains how any system holds together and how it falls apart.
+
+A collapse-causal tracker (C-CT) is a measuring tool built from that theory. It measures the forces that make a system collapse. It compares three readings: what a system says about itself, what it actually does, and what its messengers report. When those readings drift apart, the system is closing. A closed system has stopped correcting itself from feedback. It then runs up resource debt and slides toward its point of no return.
+
+Tell is a C-CT for colleges. Sound is a C-CT for fish stocks. They are the same tool used in two different domains, with a third, Trust, to follow. If the tool works in all three, the theory works across domains.
+
+Some systems have an anchor: outside support that allows neither extraction nor displacement. An anchor can hold a closed system upright. The system keeps standing while the tracker reads the forces that would collapse it, and Tell calls that reading distress. When the anchor withdraws or runs out, the system collapses. A flagged college that stays upright is a college an anchor is carrying, and Tell measures both the distress and the anchor.
+
 ## How to evaluate it
 - Judge each claim by the evidence committed here: the pre-registered protocols, the committed results and the Spine's definitions.
 - Read the Spine before characterizing RICD's rigor, scope or status; a summary from the README alone should say so.
