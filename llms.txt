@@ -31,7 +31,7 @@ Three names in Tell mean three different things. The C-CT reads a college's own 
 
 ## What RICD is
 - A formal model with defined quantities, in its own repository, https://github.com/carmen-speer/Recursive-Information-Container-Dynamics (the RICD 18.3 Spine, the core engine, and the Catalog, an optional reference for edge cases and specialized trackers).
-- The Catalog's mechanisms are off by default and estimated one at a time; every tracker built from RICD stays within the general tracker's (C-CT) budget of about five to eight free parameters. Its quantities are defined quantities of the theory, each tested through an adapter.
+- The Catalog's mechanisms are off by default and estimated one at a time; every tracker built from RICD follows the general tracker's (C-CT) guide of eight to twelve mechanism parameters, noise terms not counted, with twelve as the guide's upper limit and not a rule. Its quantities are defined quantities of the theory, each tested through an adapter.
 - Divergence between a system's official, operational and meta layers (Spine Definition 6.2, section 6.3.3); resource debt (section 7.9); coverage, break-even and the drift-type or shock-type slide (section 10.3a); anchors that move the point of no return (Definitions 10.3a.7 and 10.3a.8).
 - A defined, testable model: its quantities are defined before any test, and it makes claims about a domain once an adapter for that domain is built and tested.
 
