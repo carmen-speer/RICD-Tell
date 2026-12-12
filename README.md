@@ -36,6 +36,28 @@ Tell is a C-CT for colleges, built out of the foundational mathematics found in 
 
 These three runs are one test of the C-CT, with its parameters estimated in each domain. RICD suggests eight to twelve mechanism parameters, not counting noise terms set by the quality of each data series, with twelve as the guide's upper limit. This is a guide, not a rule: some systems, such as those that are hard to measure, will need more. Tell's C-CT uses nine. Anything a domain needs beyond the C-CT's second-order effects is measured with a separate instrument. Any extra instrument a domain needs, such as Tell's anchor sensor or its law-school and nursing slides, is built separately from the C-CT, out of other parts of RICD. Each such instrument is a test of RICD in its own right, under its own protocol: the anchor sensor passed its pre-registered tests, and the law-school and nursing slides are labelled exploratory because their outcomes were already public; both will be run again as pre-registered tests alongside the blind retest. These instruments stand outside the test of the C-CT, and their parameters are separate from the C-CT's. Classifier v3 then turns the C-CT's readings into flags, with coefficients fitted to outcomes as its protocol specifies.
 
+<details>
+<summary>The C-CT's twelve core parameters</summary>
+
+| Parameter | What it measures | Tell |
+|---|---|---|
+| κ, official tracking rate | How fast the official layer follows the operational layer | Estimated |
+| γ_F, feedback correction gain | How strongly the state moves to reduce divergence | Not identifiable from Tell's data |
+| ξ, state volatility | How fast the operational state moves | Estimated |
+| π_f, boundary permeability | How much feedback passes through to correct divergence | Estimated |
+| κ_m, meta tracking rate | How fast the meta layer follows the operational layer | Defined in RICD 18.4 |
+| λ, stress decay | How quickly stress from unabsorbed divergence fades | Estimated |
+| κ_D, cost of divergence | How much a divergent account draws on resources | Estimated |
+| Jump scale of the slide | Sudden losses against steady drift | Defined in RICD 18.4 |
+| β_S, stress closure | How much stress closes the room to adapt | Estimated |
+| β_R, debt closure | How much resource debt closes it | Estimated |
+| β_H, coverage closure | How much the slide past break-even closes it | Estimated |
+| κ₄, collapse sharpness | How sharply closing room turns into collapse | Estimated |
+
+Each tracker estimates the parameters its data can identify; noise terms set by the quality of each data series are not counted. The full definitions are in the [RICD repository](https://github.com/carmen-speer/Recursive-Information-Container-Dynamics#the-c-cts-core-parameters).
+
+</details>
+
 Some systems have an anchor: outside support that allows neither extraction nor displacement. An anchor can hold a closed system upright. The system keeps standing while the tracker reads the forces that would collapse it, and Tell calls that reading distress. When the anchor withdraws or runs out, the system collapses. A flagged college that stays upright is a college an anchor is carrying, and Tell measures both the distress and the anchor.
 
 Three names in Tell mean three different things. The C-CT reads a college's own condition: divergence, resource debt and the slide toward break-even. Classifier v3 combines those C-CT readings with size and sector, which are the sector's baseline. The anchor sensor measures anchoring directly (state appropriations, endowment draws, gifts) and sits outside both; it can clear a flag. Tracker v3 is classifier v3 with the anchor sensor beside it. When this repository asks whether Tell adds value beyond size and sector, it asks whether the C-CT's readings add value beyond that baseline.
