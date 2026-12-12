@@ -6,6 +6,16 @@ Tell is a tracker of institutional distress in U.S. higher education, built from
 
 Tell reads distress. Whether a distressed college closes depends on its anchors: where an anchor covers the gap, the college stays upright with its distress fully real, and Tell's flag is the correct reading of that distress, as a run-flat tire carries a car on a damaged wheel. The anchor mathematics that completes the reading has been part of RICD since its founding thought experiment, written before any of the theory's mathematics, and it is built as its own instrument (Catalog §10.5b.13c), which keeps the core tracker domain-general across every system RICD measures.
 
+**Distress and anchors, read together.** In the held-out test, classifier v3's flags and the anchor sensor's readings were both committed before any outcome was looked up; closures from 2019 to 2025 then judged them ([`data/v3/test results.json`](<data/v3/test results.json>)).
+
+| Flagged by classifier v3 | Anchor sensor | Colleges | Closed |
+|---|---|---|---|
+| Yes | Clears the flag | 14 | 0 |
+| Yes | Leaves the flag | 97 | 32 (33%) |
+| No | — | 876 | 24 (2.7%) |
+
+Across all 111 flagged colleges, measured anchoring separated the survivors from the closures (area under the ROC curve 0.68), and the anchor sensor passed its pre-registered test.
+
 Tell is the first empirical test of an original theory, Recursive Information-Container Dynamics (RICD). Formally, RICD is a model of feedback divergence: it defines how far a system's official, operational and meta layers of information diverge, how the cost of maintaining that divergence accumulates as resource debt, and how an outside anchor moves the point of no return. Tell turns those quantities into measurements and puts the theory's predictions to falsifiable tests on colleges nobody chose, with every protocol committed before outcomes were looked up.
 
 RICD is a system for measuring and studying system behaviors for any system which has a boundary, a self-model and a grid to which it is coupled: a fixed grammar of how such systems hold together or fail, meant to point the way to measuring systems in order to shine light on them, so that they can be described. The grammar is to be found in the Spine; some starter mechanisms, along with a user's manual of how to study them in your domain, in the Catalog. Which mechanisms have been tested, along with findings, and which have been formalized but remain untested, are clearly marked as RICD's various hypotheses undergo testing.
