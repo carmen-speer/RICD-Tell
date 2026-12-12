@@ -27,7 +27,3 @@ Work planned beyond the near term. The near-term plan is in [what comes next](wh
 - **Mathematics:** a constrained function class for the multi-valley landscape Φ, giving the minimum properties any valid version must satisfy, and a structural test suite for the engine (normalization, nonnegativity, bounded ranges, known limiting cases).
 - **A search engine for mechanisms** across the Spine and the Catalog: type in what you want to study and get suggested mechanisms and approaches.
 
-## Related projects
-
-- **[Plurimo](https://github.com/carmen-speer/RICD-Plurimo):** a teaching platform for tutors and independent educators built around RICD.
-- **[The Web–Field Model of Cognitive Trait Distributions](https://github.com/carmen-speer/RICD-Web-Field-Model-Systems-Cognition):** RICD applied to human cognitive traits on a continuous manifold.

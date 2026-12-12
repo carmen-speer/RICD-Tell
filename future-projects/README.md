@@ -31,8 +31,3 @@ tracker v3 and quantified in the ending types, anchor efficiency and
 anchor-and-voice studies (see the root README). The seed note is kept as a
 record in
 [`archive/`](<../archive/Anchor-Quantification Sensor - Seed Note.md>).
-
-Two related projects that draw on RICD but are not part of Tell live in
-their own repositories:
-[Plurimo](https://github.com/carmen-speer/RICD-Plurimo) and the
-[Web–Field Model of Cognitive Trait Distributions and Social Evolution](https://github.com/carmen-speer/RICD-Web-Field-Model-Systems-Cognition).
