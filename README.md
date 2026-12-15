@@ -1,6 +1,6 @@
 # Tell
 
-*Tell* (n.): an involuntary sign that reveals what a player actually holds. (v.): to count; to make known. (n.): a mound built from the layered remains of settlements that rose and fell on the same site.
+*Tell* (n.): an involuntary sign that reveals what a player actually holds. (v.): to count; to make known.
 
 ## What this repository is
 
